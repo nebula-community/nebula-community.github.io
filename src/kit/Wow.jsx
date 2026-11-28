@@ -273,7 +273,7 @@ function WowCalendar() {
 }
 
 const ROLE_ICON = { tank: 'shield', healer: 'heart-pulse', dps: 'swords' };
-const PRIO = { high: ['Priorità', 'accent'], open: ['Aperto', 'ok'], closed: ['Chiuso', 'neutral'] };
+const PRIO = { high: ['Priorità', 'accent'], open: ['Aperto', 'ok'], low: ['Priorità bassa', 'warn'], closed: ['Chiuso', 'neutral'] };
 
 function WowRecruitment() {
   const { Badge, Icon, Card } = DS_W;

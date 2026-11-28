@@ -1,5 +1,5 @@
 {
-  "_readme": "Chi cerchiamo (tab \"Chi cerchiamo\"). priority: \"high\" = priorità · \"open\" = aperto · \"closed\" = al completo. roles[].wanted: quanti cerchiamo (null = calcolato da targets − roster). classes[].wanted: posti disponibili per classe — AGGIORNATO OGNI GIORNO da scripts/sync-roster.mjs (10 − personaggi dal Rank 1 al 5 nell'armory), non modificarlo a mano — in grassetto e colorati (0–2 rosso, 3–5 giallo, 6–10 verde). Ogni spec ha la sua priorità: cambia solo quella riga.",
+  "_readme": "Chi cerchiamo (tab \"Chi cerchiamo\"). priority: \"high\" = priorità · \"open\" = aperto · \"low\" = priorità bassa (solo roles) · \"closed\" = al completo. roles[].wanted: quanti cerchiamo (null = calcolato da targets − roster). classes[].wanted: posti disponibili per classe — AGGIORNATO OGNI GIORNO da scripts/sync-roster.mjs (10 − personaggi dal Rank 1 al 5 nell'armory), non modificarlo a mano — in grassetto e colorati (0–2 rosso, 3–5 giallo, 6–10 verde). Ogni spec ha la sua priorità: cambia solo quella riga.",
   "open": true,
   "headline": "Chiunque è ben accetto.",
   "text": "Non serve essere al passo, non serve avere il personaggio pronto. Puntiamo a 10 giocatori per classe: qui trovi i posti ancora da coprire in base al roster aggiornato. Cerchiamo soprattutto Holy e Shadow Priest, Frost Mage, Holy Paladin e Balance Druid. I posti da tank principale sono al completo. I posti condivisi tra più spec si contano una sola volta.",
@@ -14,14 +14,14 @@
     {
       "role": "healer",
       "label": "Healer",
-      "priority": "high",
-      "wanted": 10
+      "priority": "low",
+      "wanted": 4
     },
     {
       "role": "dps",
       "label": "DPS",
-      "priority": "high",
-      "wanted": 37
+      "priority": "low",
+      "wanted": 22
     }
   ],
   "targets": {

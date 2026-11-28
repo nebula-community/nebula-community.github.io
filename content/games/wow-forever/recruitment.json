@@ -32,7 +32,7 @@
   "classes": [
     {
       "class": "warrior",
-      "wanted": 5,
+      "wanted": 3,
       "note": "Ricerca attiva: Arms e Fury. Protection al completo.",
       "specs": [
         {
@@ -54,7 +54,7 @@
     },
     {
       "class": "paladin",
-      "wanted": 7,
+      "wanted": 4,
       "note": "Ricerca attiva: 4 Holy, 3 Retribution. Preferenza Holy; Protection al completo.",
       "specs": [
         {
@@ -76,7 +76,7 @@
     },
     {
       "class": "hunter",
-      "wanted": 6,
+      "wanted": 4,
       "note": "Condivisi tra Beast Mastery, Marksmanship e Survival · Da valutare in base al ruolo nel raid.",
       "specs": [
         {
@@ -98,7 +98,7 @@
     },
     {
       "class": "rogue",
-      "wanted": 10,
+      "wanted": 3,
       "note": "Condivisi tra Assassination, Combat e Subtlety · Priorità alta.",
       "specs": [
         {
@@ -142,7 +142,7 @@
     },
     {
       "class": "warlock",
-      "wanted": 0,
+      "wanted": 1,
       "note": "Al completo in tutte le specializzazioni.",
       "specs": [
         {
@@ -218,7 +218,7 @@
     },
     {
       "class": "shaman",
-      "wanted": 3,
+      "wanted": 0,
       "note": "Ricerca attiva: 3 Elemental. Restoration ed Enhancement al completo.",
       "specs": [
         {
@@ -239,5 +239,22 @@
       ]
     }
   ],
-  "social": "Non raidi? Il rango Social esiste apposta: dungeon, professioni, compagnia."
+  "social": "Non raidi? Il rango Social esiste apposta: dungeon, professioni, compagnia.",
+  "rosterSync": {
+    "source": "armory",
+    "ranks": "1–5",
+    "max": 10,
+    "syncedAt": "2026-11-28T13:01:37.970Z",
+    "counts": {
+      "warrior": 7,
+      "paladin": 6,
+      "hunter": 6,
+      "rogue": 7,
+      "mage": 4,
+      "warlock": 9,
+      "priest": 4,
+      "druid": 6,
+      "shaman": 10
+    }
+  }
 }

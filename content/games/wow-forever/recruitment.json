@@ -244,7 +244,8 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-11-28T13:01:37.970Z",
+    "syncedAt": "2026-11-28T13:05:38.385Z",
+    "members": 63,
     "counts": {
       "warrior": 7,
       "paladin": 6,
@@ -253,6 +254,17 @@
       "mage": 4,
       "warlock": 9,
       "priest": 4,
+      "druid": 6,
+      "shaman": 10
+    },
+    "totals": {
+      "warrior": 8,
+      "paladin": 6,
+      "hunter": 6,
+      "rogue": 7,
+      "mage": 5,
+      "warlock": 9,
+      "priest": 6,
       "druid": 6,
       "shaman": 10
     }

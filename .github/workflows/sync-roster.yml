@@ -1,0 +1,21 @@
+name: Sync roster (armory)
+on:
+  schedule: [{ cron: '0 5 * * *' }]   # every day, 05:00 UTC
+  workflow_dispatch:
+concurrency: { group: sync-roster, cancel-in-progress: true }
+permissions: { contents: write, actions: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/sync-roster.mjs
+      # A push made with GITHUB_TOKEN does not trigger deploy.yml on its own: start it explicitly.
+      - name: Commit and deploy only if changed
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "nebula-bot"; git config user.email "bot@users.noreply.github.com"
+          git add content/games/wow-forever/recruitment.json
+          git diff --cached --quiet || (git commit -m "reclutamento: sync roster armory" && git push && gh workflow run deploy.yml --ref main)

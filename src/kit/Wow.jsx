@@ -297,6 +297,7 @@ function WowRecruitment() {
         </div>; })}</div>
       <p style={{ color: 'var(--text-3)', font: 'var(--type-small)' }}>{R.social}</p>
     </div>
+    <WowClassFill />
     <div style={{ display: 'grid', gap: 18 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
         <div className="kit-head" style={{ marginBottom: 0 }}><h3 className="kit-h2" style={{ fontSize: 'var(--fs-30)' }}>{NB_WOW.copy.recruitment.specsTitle}</h3><p className="kit-lead">{NB_WOW.copy.recruitment.specsLead}</p></div>
@@ -308,6 +309,26 @@ function WowRecruitment() {
           <div className="kit-specs__head"><i /><b>{label}</b>{(c.wanted != null || c.note) && <span className="kit-table__dim" style={{ font: 'var(--type-small)' }}>{c.wanted != null && <><strong className="kit-specs__count" data-availability={availability}>{c.wanted}</strong> {c.wanted === 1 ? 'posto' : 'posti'}{c.note && ' · '}</>}{c.note}</span>}</div>
           <ul>{c.specs.map(s => <li key={s.name} className={'is-' + s.priority}><Icon name={ROLE_ICON[s.role]} size={15} /><span>{label} – {s.name}</span><em>{s.priority === 'high' ? 'Priorità' : s.priority === 'open' ? 'Aperto' : 'Al completo'}</em></li>)}</ul>
         </div>; })}</div>
+    </div>
+  </div>;
+}
+
+// Posti per classe: one row per class, MAX cells, filled = characters in ranks 1–5 (from scripts/sync-roster.mjs)
+function WowClassFill() {
+  const R = NB_WOW.recruitment, S = R.rosterSync;
+  const max = (S && S.max) || 10;
+  const rows = R.classes.filter(c => c.wanted != null).map(c => ({ c: c.class, n: S && S.counts[c.class] != null ? S.counts[c.class] : max - c.wanted }));
+  const when = S && new Date(S.syncedAt).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+  return <div style={{ display: 'grid', gap: 18 }}>
+    <div className="kit-head" style={{ marginBottom: 0 }}><h3 className="kit-h2" style={{ fontSize: 'var(--fs-30)' }}>Posti per classe.</h3>
+      <p className="kit-lead">Fino a {max} personaggi per classe, contati dal Rank 1 al Rank 5 della gilda.{when && ' Dati dall’armory, aggiornati ogni giorno (ultimo cambiamento il ' + when + ').'}</p></div>
+    <div className="kit-fill" role="table" aria-label="Posti occupati per classe">
+      {rows.map(({ c, n }) => { const [label, color] = WOW_CLASSES[c]; const free = Math.max(0, max - n);
+        return <div key={c} className="kit-fill__row" role="row" style={{ '--c': color }} title={`${label}: ${n} su ${max} · ${free ? free + (free === 1 ? ' posto libero' : ' posti liberi') : 'al completo'}`}>
+          <span role="rowheader" className="kit-fill__label">{label}</span>
+          <span role="cell" className="kit-fill__bar" style={{ gridTemplateColumns: `repeat(${max},1fr)` }} aria-label={`${n} su ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={i < n ? 'is-on' : undefined} />)}</span>
+          <span role="cell" className="kit-fill__val"><b>{Math.min(n, max)}</b>/{max}</span>
+        </div>; })}
     </div>
   </div>;
 }

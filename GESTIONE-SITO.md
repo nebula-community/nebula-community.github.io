@@ -182,6 +182,8 @@ Ogni cartella genera una pagina, ad esempio `/giochi/wow-forever`. **Un file man
   ]
 }
 ```
+
+> **`classes[].wanted` si aggiorna da solo.** Ogni giorno la Action *Sync roster (armory)* (`scripts/sync-roster.mjs`) legge il roster di Nebulah dall'armory di WoW Forever, conta i personaggi dal Rank 1 al Rank 5 (Master incluso) per classe e scrive `wanted = 10 − contati`. Non modificarlo a mano: verrebbe sovrascritto. Note, priorità delle spec, `roles` e testi restano manuali (l'armory non dice la spec). Per lanciarla subito: GitHub → Actions → *Sync roster (armory)* → *Run workflow*.
 - **Ruoli:** ogni card mostra **quanti cerchiamo**. Con `"wanted": null` il numero si calcola da solo (`targets` meno i giocatori di quel ruolo in `roster.json`). Scrivi un numero per forzarlo; con `0` o `"priority": "closed"` la card diventa "Al completo".
 - **Combinazioni:** una riga per ogni classe–spec, 28 in tutto, compresa Priest – Smite. Per cambiare chi cerchiamo, modifica solo `priority` sulla riga della spec: `high` = priorità, `open` = aperto, `closed` = al completo (barrata).
 - **Ordine:** automatico, per posti disponibili (`classes[].wanted`) dal maggiore al minore. A parità di posti si mantiene l'ordine del file; le classi senza un numero indicato sono trattate come 0.

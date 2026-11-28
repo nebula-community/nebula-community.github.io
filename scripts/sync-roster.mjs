@@ -30,21 +30,26 @@ try {
   const roster = data && data.Guild && data.Guild.roster;
   if (!Array.isArray(roster) || !roster.length) throw new Error('roster vuoto o assente: non tocco il file');
 
-  const found = {};
+  // found: ranks 1–5 (they fill the MAX slots) · all: the whole guild, every rank (for the chart)
+  const found = {}, all = {};
   for (const m of roster) {
     const c = m.character && m.character.class && m.character.class.slug;
-    if (c && RANKS.includes(m.rank && m.rank.rankId)) found[c] = (found[c] || 0) + 1;
+    if (!c) continue;
+    all[c] = (all[c] || 0) + 1;
+    if (RANKS.includes(m.rank && m.rank.rankId)) found[c] = (found[c] || 0) + 1;
   }
 
   const prev = (await readFile(OUT, 'utf8')).replace(/\r\n/g, '\n');
   const rec = JSON.parse(prev);
   const counts = Object.fromEntries(rec.classes.map((k) => [k.class, found[k.class] || 0]));
+  const totals = Object.fromEntries(rec.classes.map((k) => [k.class, all[k.class] || 0]));
   for (const k of rec.classes) k.wanted = Math.max(0, MAX - counts[k.class]);
-  console.log(`membri: ${roster.length} · rank 1–5 per classe:`, counts);
+  console.log(`membri: ${roster.length} · rank 1–5 per classe:`, counts, '· tutti i rank:', totals);
 
   // syncedAt moves only when the numbers do: no daily commit when nothing changed
-  const same = rec.rosterSync && JSON.stringify(rec.rosterSync.counts) === JSON.stringify(counts) && rec.rosterSync.max === MAX;
-  if (!same) rec.rosterSync = { source: 'armory', ranks: '1–5', max: MAX, syncedAt: new Date().toISOString(), counts };
+  const S = rec.rosterSync;
+  const same = S && JSON.stringify(S.counts) === JSON.stringify(counts) && JSON.stringify(S.totals) === JSON.stringify(totals) && S.max === MAX;
+  if (!same) rec.rosterSync = { source: 'armory', ranks: '1–5', max: MAX, syncedAt: new Date().toISOString(), members: roster.length, counts, totals };
   const next = JSON.stringify(rec, null, 2) + '\n';
   if (next === prev) { console.log('= nessun cambiamento'); process.exit(0); }
   await writeFile(OUT, next);

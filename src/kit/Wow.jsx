@@ -313,21 +313,29 @@ function WowRecruitment() {
   </div>;
 }
 
-// Posti per classe: one row per class, MAX cells, filled = characters in ranks 1–5 (from scripts/sync-roster.mjs)
+// La gilda per classe: every character in the guild, one cell each (from scripts/sync-roster.mjs).
+// Solid = ranks 1–5 (they fill the `max` slots per class) · light = the other ranks.
 function WowClassFill() {
   const R = NB_WOW.recruitment, S = R.rosterSync;
   const max = (S && S.max) || 10;
-  const rows = R.classes.filter(c => c.wanted != null).map(c => ({ c: c.class, n: S && S.counts[c.class] != null ? S.counts[c.class] : max - c.wanted }));
+  const rows = R.classes.filter(c => c.wanted != null).map(c => {
+    const n = S && S.counts[c.class] != null ? S.counts[c.class] : max - c.wanted;
+    return { c: c.class, n, t: Math.max(n, S && S.totals ? S.totals[c.class] || 0 : n) };
+  });
+  const cols = Math.max(max, ...rows.map(r => r.t));
   const when = S && new Date(S.syncedAt).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
   return <div style={{ display: 'grid', gap: 18 }}>
-    <div className="kit-head" style={{ marginBottom: 0 }}><h3 className="kit-h2" style={{ fontSize: 'var(--fs-30)' }}>Posti per classe.</h3>
-      <p className="kit-lead">Fino a {max} personaggi per classe, contati dal Rank 1 al Rank 5 della gilda.{when && ' Dati dall’armory, aggiornati ogni giorno (ultimo cambiamento il ' + when + ').'}</p></div>
-    <div className="kit-fill" role="table" aria-label="Posti occupati per classe">
-      {rows.map(({ c, n }) => { const [label, color] = WOW_CLASSES[c]; const free = Math.max(0, max - n);
-        return <div key={c} className="kit-fill__row" role="row" style={{ '--c': color }} title={`${label}: ${n} su ${max} · ${free ? free + (free === 1 ? ' posto libero' : ' posti liberi') : 'al completo'}`}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
+      <div className="kit-head" style={{ marginBottom: 0 }}><h3 className="kit-h2" style={{ fontSize: 'var(--fs-30)' }}>La gilda per classe.</h3>
+        <p className="kit-lead">Tutti i personaggi in gilda, classe per classe{S && S.members ? ` (${S.members} in tutto)` : ''}. Per i posti contano quelli dal Rank 1 al Rank 5, fino a {max} per classe.{when && ' Dati dall’armory, aggiornati ogni giorno (ultimo cambiamento il ' + when + ').'}</p></div>
+      <div className="kit-legend"><span><i className="kit-fill__sw" />Rank 1–5</span><span><i className="kit-fill__sw is-other" />Altri rank</span></div>
+    </div>
+    <div className="kit-fill" role="table" aria-label="Personaggi in gilda per classe">
+      {rows.map(({ c, n, t }) => { const [label, color] = WOW_CLASSES[c]; const free = Math.max(0, max - n);
+        return <div key={c} className="kit-fill__row" role="row" style={{ '--c': color }} title={`${label}: ${t} in gilda · ${n} dal Rank 1 al 5 · ${free ? free + (free === 1 ? ' posto libero' : ' posti liberi') : 'al completo'}`}>
           <span role="rowheader" className="kit-fill__label">{label}</span>
-          <span role="cell" className="kit-fill__bar" style={{ gridTemplateColumns: `repeat(${max},1fr)` }} aria-label={`${n} su ${max}`}>{Array.from({ length: max }, (_, i) => <i key={i} className={i < n ? 'is-on' : undefined} />)}</span>
-          <span role="cell" className="kit-fill__val"><b>{Math.min(n, max)}</b>/{max}</span>
+          <span role="cell" className="kit-fill__bar" style={{ gridTemplateColumns: `repeat(${cols},1fr)` }} aria-label={`${t} in gilda, ${n} dal Rank 1 al 5`}>{Array.from({ length: cols }, (_, i) => <i key={i} className={[i < n ? 'is-on' : i < t ? 'is-other' : '', i === max && 'is-cap'].filter(Boolean).join(' ') || undefined} />)}</span>
+          <span role="cell" className="kit-fill__val"><b>{t}</b>/{max}{t > max && <em className="kit-fill__over" title={`${t - max} oltre i ${max}`}>+{t - max}</em>}</span>
         </div>; })}
     </div>
   </div>;

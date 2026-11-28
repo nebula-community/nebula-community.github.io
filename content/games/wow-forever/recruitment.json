@@ -142,7 +142,7 @@
     },
     {
       "class": "warlock",
-      "wanted": 1,
+      "wanted": 2,
       "note": "Condivisi tra Affliction, Demonology e Destruction.",
       "specs": [
         {
@@ -164,7 +164,7 @@
     },
     {
       "class": "priest",
-      "wanted": 6,
+      "wanted": 7,
       "note": "Preferenza Holy e Shadow; Discipline al completo.",
       "specs": [
         {
@@ -191,7 +191,7 @@
     },
     {
       "class": "druid",
-      "wanted": 4,
+      "wanted": 3,
       "note": "Preferenza Balance; Feral e Guardian al completo.",
       "specs": [
         {
@@ -244,18 +244,18 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-11-28T13:05:38.385Z",
-    "members": 63,
+    "syncedAt": "2026-11-28T18:53:34.765Z",
+    "members": 65,
     "counts": {
       "warrior": 7,
       "paladin": 6,
       "hunter": 6,
       "rogue": 7,
       "mage": 4,
-      "warlock": 9,
-      "priest": 4,
-      "druid": 6,
-      "shaman": 10
+      "warlock": 8,
+      "priest": 3,
+      "druid": 7,
+      "shaman": 11
     },
     "totals": {
       "warrior": 8,
@@ -265,8 +265,8 @@
       "mage": 5,
       "warlock": 9,
       "priest": 6,
-      "druid": 6,
-      "shaman": 10
+      "druid": 7,
+      "shaman": 11
     }
   }
 }

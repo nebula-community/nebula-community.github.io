@@ -54,7 +54,7 @@
     },
     {
       "class": "paladin",
-      "wanted": 4,
+      "wanted": 3,
       "note": "Ricerca attiva: 4 Holy, 3 Retribution. Preferenza Holy; Protection al completo.",
       "specs": [
         {
@@ -191,7 +191,7 @@
     },
     {
       "class": "druid",
-      "wanted": 3,
+      "wanted": 4,
       "note": "Preferenza Balance; Feral e Guardian al completo.",
       "specs": [
         {
@@ -244,27 +244,27 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-11-29T13:58:56.022Z",
-    "members": 66,
+    "syncedAt": "2026-11-30T16:39:03.471Z",
+    "members": 69,
     "counts": {
       "warrior": 7,
-      "paladin": 6,
+      "paladin": 7,
       "hunter": 6,
       "rogue": 7,
       "mage": 4,
       "warlock": 8,
       "priest": 3,
-      "druid": 7,
+      "druid": 6,
       "shaman": 11
     },
     "totals": {
       "warrior": 8,
-      "paladin": 7,
+      "paladin": 8,
       "hunter": 6,
-      "rogue": 7,
+      "rogue": 8,
       "mage": 5,
       "warlock": 9,
-      "priest": 6,
+      "priest": 7,
       "druid": 7,
       "shaman": 11
     }

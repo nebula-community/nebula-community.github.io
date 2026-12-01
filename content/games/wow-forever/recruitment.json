@@ -76,7 +76,7 @@
     },
     {
       "class": "hunter",
-      "wanted": 4,
+      "wanted": 3,
       "note": "Condivisi tra Beast Mastery, Marksmanship e Survival · Da valutare in base al ruolo nel raid.",
       "specs": [
         {
@@ -164,7 +164,7 @@
     },
     {
       "class": "priest",
-      "wanted": 7,
+      "wanted": 6,
       "note": "Preferenza Holy e Shadow; Discipline al completo.",
       "specs": [
         {
@@ -191,7 +191,7 @@
     },
     {
       "class": "druid",
-      "wanted": 4,
+      "wanted": 5,
       "note": "Preferenza Balance; Feral e Guardian al completo.",
       "specs": [
         {
@@ -244,27 +244,27 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-11-30T16:39:03.471Z",
-    "members": 69,
+    "syncedAt": "2026-12-01T23:32:09.123Z",
+    "members": 74,
     "counts": {
       "warrior": 7,
       "paladin": 7,
-      "hunter": 6,
+      "hunter": 7,
       "rogue": 7,
       "mage": 4,
       "warlock": 8,
-      "priest": 3,
-      "druid": 6,
+      "priest": 4,
+      "druid": 5,
       "shaman": 11
     },
     "totals": {
       "warrior": 8,
       "paladin": 8,
-      "hunter": 6,
+      "hunter": 7,
       "rogue": 8,
-      "mage": 5,
-      "warlock": 9,
-      "priest": 7,
+      "mage": 6,
+      "warlock": 11,
+      "priest": 8,
       "druid": 7,
       "shaman": 11
     }

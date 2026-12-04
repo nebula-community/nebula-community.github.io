@@ -142,7 +142,7 @@
     },
     {
       "class": "warlock",
-      "wanted": 2,
+      "wanted": 3,
       "note": "Condivisi tra Affliction, Demonology e Destruction.",
       "specs": [
         {
@@ -244,15 +244,15 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-12-01T23:32:09.123Z",
-    "members": 74,
+    "syncedAt": "2026-12-04T05:46:44.316Z",
+    "members": 69,
     "counts": {
       "warrior": 7,
       "paladin": 7,
       "hunter": 7,
       "rogue": 7,
       "mage": 4,
-      "warlock": 8,
+      "warlock": 7,
       "priest": 4,
       "druid": 5,
       "shaman": 11
@@ -263,9 +263,9 @@
       "hunter": 7,
       "rogue": 8,
       "mage": 6,
-      "warlock": 11,
-      "priest": 8,
-      "druid": 7,
+      "warlock": 8,
+      "priest": 7,
+      "druid": 6,
       "shaman": 11
     }
   }

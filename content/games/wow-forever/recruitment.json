@@ -32,7 +32,7 @@
   "classes": [
     {
       "class": "warrior",
-      "wanted": 3,
+      "wanted": 4,
       "note": "Ricerca attiva: Arms e Fury. Protection al completo.",
       "specs": [
         {
@@ -164,7 +164,7 @@
     },
     {
       "class": "priest",
-      "wanted": 6,
+      "wanted": 5,
       "note": "Preferenza Holy e Shadow; Discipline al completo.",
       "specs": [
         {
@@ -244,16 +244,16 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-12-04T05:46:44.316Z",
-    "members": 69,
+    "syncedAt": "2026-12-06T14:13:30.189Z",
+    "members": 70,
     "counts": {
-      "warrior": 7,
+      "warrior": 6,
       "paladin": 7,
       "hunter": 7,
       "rogue": 7,
       "mage": 4,
       "warlock": 7,
-      "priest": 4,
+      "priest": 5,
       "druid": 5,
       "shaman": 11
     },
@@ -264,7 +264,7 @@
       "rogue": 8,
       "mage": 6,
       "warlock": 8,
-      "priest": 7,
+      "priest": 8,
       "druid": 6,
       "shaman": 11
     }

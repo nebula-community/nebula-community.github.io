@@ -54,7 +54,7 @@
     },
     {
       "class": "paladin",
-      "wanted": 3,
+      "wanted": 1,
       "note": "Ricerca attiva: 4 Holy, 3 Retribution. Preferenza Holy; Protection al completo.",
       "specs": [
         {
@@ -244,25 +244,25 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-12-06T14:13:30.189Z",
-    "members": 70,
+    "syncedAt": "2026-12-07T16:43:14.482Z",
+    "members": 71,
     "counts": {
       "warrior": 6,
-      "paladin": 7,
+      "paladin": 9,
       "hunter": 7,
       "rogue": 7,
       "mage": 4,
       "warlock": 7,
       "priest": 5,
       "druid": 5,
-      "shaman": 11
+      "shaman": 10
     },
     "totals": {
       "warrior": 8,
-      "paladin": 8,
-      "hunter": 7,
+      "paladin": 9,
+      "hunter": 8,
       "rogue": 8,
-      "mage": 6,
+      "mage": 5,
       "warlock": 8,
       "priest": 8,
       "druid": 6,

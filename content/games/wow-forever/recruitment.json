@@ -120,7 +120,7 @@
     },
     {
       "class": "mage",
-      "wanted": 6,
+      "wanted": 7,
       "note": "Condivisi tra Arcane, Fire e Frost · Preferenza Frost.",
       "specs": [
         {
@@ -218,7 +218,7 @@
     },
     {
       "class": "shaman",
-      "wanted": 0,
+      "wanted": 1,
       "note": "Ricerca attiva: 3 Elemental. Restoration ed Enhancement al completo.",
       "specs": [
         {
@@ -244,18 +244,18 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-12-08T16:18:15.383Z",
-    "members": 72,
+    "syncedAt": "2026-12-10T20:38:46.226Z",
+    "members": 73,
     "counts": {
       "warrior": 7,
       "paladin": 9,
       "hunter": 7,
       "rogue": 7,
-      "mage": 4,
+      "mage": 3,
       "warlock": 7,
       "priest": 4,
       "druid": 5,
-      "shaman": 10
+      "shaman": 9
     },
     "totals": {
       "warrior": 9,
@@ -264,7 +264,7 @@
       "rogue": 8,
       "mage": 5,
       "warlock": 8,
-      "priest": 8,
+      "priest": 9,
       "druid": 6,
       "shaman": 11
     }

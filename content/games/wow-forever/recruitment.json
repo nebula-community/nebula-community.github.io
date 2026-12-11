@@ -98,7 +98,7 @@
     },
     {
       "class": "rogue",
-      "wanted": 3,
+      "wanted": 4,
       "note": "Condivisi tra Assassination, Combat e Subtlety.",
       "specs": [
         {
@@ -191,7 +191,7 @@
     },
     {
       "class": "druid",
-      "wanted": 5,
+      "wanted": 4,
       "note": "Preferenza Balance; Feral e Guardian al completo.",
       "specs": [
         {
@@ -244,29 +244,29 @@
     "source": "armory",
     "ranks": "1–5",
     "max": 10,
-    "syncedAt": "2026-12-10T20:38:46.226Z",
-    "members": 73,
+    "syncedAt": "2026-12-11T21:45:35.191Z",
+    "members": 78,
     "counts": {
       "warrior": 7,
       "paladin": 9,
       "hunter": 7,
-      "rogue": 7,
+      "rogue": 6,
       "mage": 3,
       "warlock": 7,
       "priest": 4,
-      "druid": 5,
+      "druid": 6,
       "shaman": 9
     },
     "totals": {
-      "warrior": 9,
+      "warrior": 10,
       "paladin": 9,
-      "hunter": 8,
-      "rogue": 8,
+      "hunter": 9,
+      "rogue": 7,
       "mage": 5,
       "warlock": 8,
-      "priest": 9,
-      "druid": 6,
-      "shaman": 11
+      "priest": 10,
+      "druid": 8,
+      "shaman": 12
     }
   }
 }

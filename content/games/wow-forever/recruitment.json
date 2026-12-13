@@ -1,9 +1,9 @@
 {
-  "_readme": "Chi cerchiamo (tab \"Chi cerchiamo\"). priority: \"high\" = priorità · \"open\" = aperto · \"low\" = priorità bassa (solo roles) · \"closed\" = al completo. roles[].wanted: quanti cerchiamo (null = calcolato da targets − roster). classes[].wanted: posti disponibili per classe — AGGIORNATO OGNI GIORNO da scripts/sync-roster.mjs (10 − personaggi dal Rank 1 al 5 nell'armory), non modificarlo a mano — in grassetto e colorati (0–2 rosso, 3–5 giallo, 6–10 verde). Ogni spec ha la sua priorità: cambia solo quella riga.",
+  "_readme": "Chi cerchiamo (tab \"Chi cerchiamo\"). priority: \"high\" = priorità · \"open\" = aperto · \"low\" = priorità bassa (solo roles) · \"closed\" = al completo. roles[].wanted: quanti cerchiamo (null = calcolato da targets − roster). classes[].wanted: posti raid che cerchiamo per classe, scritti A MANO (0 = raid al completo), in grassetto e colorati (0–2 rosso, 3–5 giallo, 6–10 verde). requirements: requisiti per entrare. rosterSync: dati del grafico, AGGIORNATI OGNI GIORNO da scripts/sync-roster.mjs, non modificarli a mano. Ogni spec ha la sua priorità: cambia solo quella riga.",
   "open": true,
   "headline": "Chiunque è ben accetto.",
-  "text": "Non serve essere al passo, non serve avere il personaggio pronto. Puntiamo a 10 giocatori per classe: qui trovi i posti ancora da coprire in base al roster aggiornato. Cerchiamo soprattutto Holy e Shadow Priest, Frost Mage, Holy Paladin e Balance Druid. I posti da tank principale sono al completo. I posti condivisi tra più spec si contano una sola volta.",
-  "highlight": "Priorità Priest, Frost Mage e Holy Paladin",
+  "text": "Per i raid cerchiamo 1 Balance Druid, 2 Mage, 2 Shadow Priest, 1 Holy Priest e 2 Hunter (Beast Mastery o Marksmanship). Come membri social sono benvenute tutte le classi: basta essere presenti e reperibili su Discord, il nostro principale strumento di comunicazione.",
+  "highlight": "Raid: Balance Druid, Mage, Priest e Hunter",
   "roles": [
     {
       "role": "tank",
@@ -14,14 +14,14 @@
     {
       "role": "healer",
       "label": "Healer",
-      "priority": "low",
-      "wanted": 4
+      "priority": "open",
+      "wanted": 1
     },
     {
       "role": "dps",
       "label": "DPS",
-      "priority": "low",
-      "wanted": 22
+      "priority": "open",
+      "wanted": 7
     }
   ],
   "targets": {
@@ -32,18 +32,18 @@
   "classes": [
     {
       "class": "warrior",
-      "wanted": 3,
-      "note": "Ricerca attiva: Arms e Fury. Protection al completo.",
+      "wanted": 0,
+      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Arms",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         },
         {
           "name": "Fury",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         },
         {
           "name": "Protection",
@@ -54,13 +54,13 @@
     },
     {
       "class": "paladin",
-      "wanted": 1,
-      "note": "Ricerca attiva: 4 Holy, 3 Retribution. Preferenza Holy; Protection al completo.",
+      "wanted": 0,
+      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Holy",
           "role": "healer",
-          "priority": "high"
+          "priority": "closed"
         },
         {
           "name": "Protection",
@@ -70,68 +70,68 @@
         {
           "name": "Retribution",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         }
       ]
     },
     {
       "class": "hunter",
-      "wanted": 3,
-      "note": "Condivisi tra Beast Mastery, Marksmanship e Survival · Da valutare in base al ruolo nel raid.",
+      "wanted": 2,
+      "note": "Per i raid: 2 tra Beast Mastery e Marksmanship.",
       "specs": [
         {
           "name": "Beast Mastery",
           "role": "dps",
-          "priority": "open"
+          "priority": "high"
         },
         {
           "name": "Marksmanship",
           "role": "dps",
-          "priority": "open"
+          "priority": "high"
         },
         {
           "name": "Survival",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         }
       ]
     },
     {
       "class": "rogue",
-      "wanted": 4,
-      "note": "Condivisi tra Assassination, Combat e Subtlety.",
+      "wanted": 0,
+      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Assassination",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         },
         {
           "name": "Combat",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         },
         {
           "name": "Subtlety",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         }
       ]
     },
     {
       "class": "mage",
-      "wanted": 7,
-      "note": "Condivisi tra Arcane, Fire e Frost · Preferenza Frost.",
+      "wanted": 2,
+      "note": "Per i raid: 2, qualsiasi specializzazione.",
       "specs": [
         {
           "name": "Arcane",
           "role": "dps",
-          "priority": "open"
+          "priority": "high"
         },
         {
           "name": "Fire",
           "role": "dps",
-          "priority": "open"
+          "priority": "high"
         },
         {
           "name": "Frost",
@@ -142,30 +142,30 @@
     },
     {
       "class": "warlock",
-      "wanted": 4,
-      "note": "Condivisi tra Affliction, Demonology e Destruction.",
+      "wanted": 0,
+      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Affliction",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         },
         {
           "name": "Demonology",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         },
         {
           "name": "Destruction",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         }
       ]
     },
     {
       "class": "priest",
-      "wanted": 6,
-      "note": "Preferenza Holy e Shadow; Discipline al completo.",
+      "wanted": 3,
+      "note": "Per i raid: 2 Shadow, 1 Holy.",
       "specs": [
         {
           "name": "Holy",
@@ -185,14 +185,14 @@
         {
           "name": "Smite",
           "role": "dps",
-          "priority": "open"
+          "priority": "closed"
         }
       ]
     },
     {
       "class": "druid",
-      "wanted": 4,
-      "note": "Preferenza Balance; Feral e Guardian al completo.",
+      "wanted": 1,
+      "note": "Per i raid: 1 Balance.",
       "specs": [
         {
           "name": "Balance",
@@ -212,19 +212,19 @@
         {
           "name": "Restoration",
           "role": "healer",
-          "priority": "open"
+          "priority": "closed"
         }
       ]
     },
     {
       "class": "shaman",
-      "wanted": 1,
-      "note": "Ricerca attiva: 3 Elemental. Restoration ed Enhancement al completo.",
+      "wanted": 0,
+      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Elemental",
           "role": "dps",
-          "priority": "high"
+          "priority": "closed"
         },
         {
           "name": "Enhancement",
@@ -239,11 +239,17 @@
       ]
     }
   ],
-  "social": "Non raidi? Il rango Social esiste apposta: dungeon, professioni, compagnia.",
+  "social": "Non raidi? Il rango Social esiste apposta, per tutte le classi: dungeon, professioni, compagnia.",
+  "requirements": [
+    "Discord è obbligatorio.",
+    "Personaggio a livello 50 o superiore.",
+    "Presenza attiva e partecipazione alla vita di gilda.",
+    "Non reclutiamo alt di giocatori con il main in altre gilde, né chi divide il proprio tempo tra più server o ruleset."
+  ],
   "rosterSync": {
     "source": "armory",
     "ranks": "1–5",
-    "max": 10,
+    "max": 4,
     "syncedAt": "2026-12-12T20:28:41.349Z",
     "members": 77,
     "counts": {

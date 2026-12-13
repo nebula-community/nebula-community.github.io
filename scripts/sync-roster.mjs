@@ -1,14 +1,14 @@
-// Sync armory roster → content/games/wow-forever/recruitment.json (classes[].wanted + rosterSync.counts)
+// Sync armory roster → content/games/wow-forever/recruitment.json (rosterSync only: classes[].wanted is written by hand)
 // Runs in GitHub Actions. Source: the GraphQL endpoint the WoW Forever armory page itself uses
 // (not the official Battle.net API, so it can change without notice: on any doubt we exit without writing).
-// Counts characters in ranks 1–5 as the armory shows them (rankId 0–4, Master included); max MAX per class.
+// Counts characters in ranks 1–5 as the armory shows them (rankId 0–4, Master included) and the whole guild; MAX = target per class shown in the chart.
 import { writeFile, readFile } from 'node:fs/promises';
 
 const OUT = 'content/games/wow-forever/recruitment.json';
 const GUILD = { nameSlug: 'nebulah', region: 'eu' };
 const PAGE = 'https://worldofwarcraft.blizzard.com/it-it/forever/eu/armory/guild/' + GUILD.nameSlug;
 const RANKS = [0, 1, 2, 3, 4];
-const MAX = 10;
+const MAX = 4;
 // The endpoint only runs persisted queries: this is the armory's own GetGuildRoster document.
 // If Blizzard ships a new armory build the id can change → error here; take the new one from the
 // armory JS bundle (the documentId right after `query GetGuildRoster(`).
@@ -30,7 +30,7 @@ try {
   const roster = data && data.Guild && data.Guild.roster;
   if (!Array.isArray(roster) || !roster.length) throw new Error('roster vuoto o assente: non tocco il file');
 
-  // found: ranks 1–5 (they fill the MAX slots) · all: the whole guild, every rank (for the chart)
+  // found: ranks 1–5 (the solid cells) · all: the whole guild, every rank (for the chart)
   const found = {}, all = {};
   for (const m of roster) {
     const c = m.character && m.character.class && m.character.class.slug;
@@ -43,7 +43,6 @@ try {
   const rec = JSON.parse(prev);
   const counts = Object.fromEntries(rec.classes.map((k) => [k.class, found[k.class] || 0]));
   const totals = Object.fromEntries(rec.classes.map((k) => [k.class, all[k.class] || 0]));
-  for (const k of rec.classes) k.wanted = Math.max(0, MAX - counts[k.class]);
   console.log(`membri: ${roster.length} · rank 1–5 per classe:`, counts, '· tutti i rank:', totals);
 
   // syncedAt moves only when the numbers do: no daily commit when nothing changed
@@ -53,7 +52,7 @@ try {
   const next = JSON.stringify(rec, null, 2) + '\n';
   if (next === prev) { console.log('= nessun cambiamento'); process.exit(0); }
   await writeFile(OUT, next);
-  console.log('✓ aggiornato', OUT, rec.classes.map((k) => `${k.class}=${k.wanted}`).join(' '));
+  console.log('✓ aggiornato', OUT);
 } catch (e) {
   console.error('✖', e.message);
   process.exitCode = 1;

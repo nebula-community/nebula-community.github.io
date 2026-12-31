@@ -87,7 +87,7 @@ export async function loadContent() {
       book: { title: book.title, author: book.author, kind: book.kind, genre: book.genre, teaser: book.teaser, presentation: book.presentation, cover: mediaIf(book.cover) },
       chapters,
       events: [],
-      wow: { spec: [...wow.info.server.map((s) => [s.label, s.value]), ['Fazioni', (wow.factions || []).filter((f) => f.active).map((f) => f.name + ' (' + f.faction + ')').join(' · ')]], patto: wow.pact.rules.map((r) => [r.icon, r.title, r.text]), nonFa: wow.pact.notForYou, gallery: gallery.items.map((i) => ({ ...i, src: media(i.src) })) }
+      wow: { spec: wow.info.server.map((s) => [s.label, s.value]), nonFa: wow.pact.notForYou, gallery: gallery.items.map((i) => ({ ...i, src: media(i.src) })) }
     };
     window.NB_CONTENT = {
       locanda: { title: L.data.title, sub: L.data.subtitle, teaser: L.data.teaser, cover: media(L.data.cover), blocks: blocks(L.body) },
@@ -100,7 +100,6 @@ export async function loadContent() {
       factions, raidFactions: factions.filter((f) => f.raid !== false), factionMode: mode, landing, copy: wow.copy || {}, hero: wow.hero, pactCopy: (wow.copy || {}).pact,
       // tabs still holding sample data are not published
       tabs: wow.tabs.filter((t) => !(t.id === 'progress' && progress.example) && !(t.id === 'roster' && roster.example)),
-      who: wow.info.who.filter(fit).map((w) => [w.title, w.text]), extraSpec: [],
       roles: wow.info.roles.map((r) => [r.icon, r.title, r.text]), firstDay: wow.info.firstDay.map((f) => [f.title, f.text]),
       loot: { rules: wow.loot.rules.map((r) => [r.title, r.text]), costs: wow.loot.costs.map((c) => [String(c.credits), c.what]), source: wow.loot.source },
       faq: faq.groups.map((g) => [g.title, g.items.filter(fit).map((i) => [i.q, i.a])]),

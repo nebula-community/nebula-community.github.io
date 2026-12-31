@@ -401,10 +401,12 @@ html:has(.kit-tabsbar){scroll-padding-top:calc(var(--header-h) + 76px)}
 /* Editto: the prose fills the shared column (the verse stays centred), so the eyebrow and the text share one left edge */
 .kit-about-col .kit-prose{max-width:none;margin:0}
 /* WoW Forever page: sections, the two guilds, faction colours */
-.kit-wow-sec{padding:clamp(48px,7vw,96px) 0;scroll-margin-top:-60px}
-.kit-wow-sec--alt{background:var(--surface-1)}
+.kit-wow-panel{min-height:60vh}
+.kit-wow-sec,.kit-wow-tab{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(48px,7vw,96px)}
+.kit-wow-server{display:flex;flex-wrap:wrap;gap:10px;margin:-16px 0 28px!important}
+.kit-wow-server li{display:flex;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--surface-2);border:1px solid var(--border-subtle);font:500 14px/1.3 var(--font-body);color:var(--text-1)}
+.kit-wow-server span{color:var(--text-3)}
 .kit-wow ul:not(.kit-container),.kit-wow ol{margin:0;padding:0;list-style:none}
-.kit-wow-nav ul{margin:0 auto;list-style:none}
 .kit-wow h3,.kit-wow h4{margin:0}
 .kit-fac--horde{--fac:#E0525F;--fac-ink:#FF8D93}
 .kit-fac--alliance{--fac:#3D8BE8;--fac-ink:#83BDFF}
@@ -424,16 +426,12 @@ html:has(.kit-tabsbar){scroll-padding-top:calc(var(--header-h) + 76px)}
 .kit-wow-banner span{display:grid;gap:2px}
 .kit-wow-banner b{font:700 16px/1.2 var(--font-body);letter-spacing:.06em}
 .kit-wow-banner small{font:500 13px/1.3 var(--font-body);color:#C3B8D1}
-.kit-wow-nav{border-bottom:1px solid var(--border-subtle)}
-.kit-wow-nav ul{display:flex;gap:4px 22px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.kit-wow-nav a{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1.2 var(--font-body);color:var(--text-2);text-decoration:none}
-.kit-wow-nav a:hover{color:var(--text-1)}
 .kit-wow-more{font-weight:600}
 .kit-wow-about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .kit-wow-motto{font:italic 400 clamp(24px,3.2vw,36px)/1.35 var(--font-read);color:var(--text-1);padding-left:24px;border-left:3px solid var(--accent)}
 .kit-wow-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .kit-wow-cards li{display:grid;gap:8px;align-content:start;padding:20px;border-radius:var(--radius-md);background:var(--surface-1);border:1px solid var(--border-subtle)}
-#valori .kit-wow-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kit-wow-cards--three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kit-wow-cards h3,.kit-wow-rules h3,.kit-wow-steps h4{font:600 17px/1.3 var(--font-body);color:var(--text-1)}
 .kit-wow-cards p,.kit-wow-rules p,.kit-wow-steps p{font:400 15px/1.55 var(--font-body);color:var(--text-2)}
 .kit-wow-guilds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
@@ -467,12 +465,11 @@ html:has(.kit-tabsbar){scroll-padding-top:calc(var(--header-h) + 76px)}
 .kit-wow .kit-wow-rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .kit-wow-rules li{display:grid;gap:10px;align-content:start;padding:20px;border-radius:var(--radius-md);background:var(--surface-2);border:1px solid var(--border-subtle)}
 .kit-wow-rules .nb-icon{color:var(--accent-text)}
-.kit-wow-details{scroll-margin-top:-60px;padding-top:clamp(40px,6vw,80px);border-top:1px solid var(--border-subtle)}
 .kit-wow-finale{text-align:center;background:radial-gradient(60% 90% at 50% 100%,color-mix(in oklab,var(--neon-core) 35%,transparent),transparent 70%),var(--surface-1)}
 .kit-wow-finale .kit-container{display:grid;gap:22px;justify-items:center}
 .kit-wow-finale h2{font:italic 400 clamp(26px,4.2vw,44px)/1.3 var(--font-read);color:var(--text-1);max-width:24ch;text-wrap:balance}
 .kit-wow-finale p{font:var(--type-body-lg);color:var(--text-2);max-width:56ch}
-@media (max-width:960px){.kit-wow-about,.kit-wow-guilds,.kit-wow-paths{grid-template-columns:1fr}.kit-wow .kit-wow-steps,.kit-wow .kit-wow-rules{grid-template-columns:repeat(2,minmax(0,1fr))}#valori .kit-wow-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.kit-wow .kit-wow-steps,.kit-wow .kit-wow-rules,#valori .kit-wow-cards{grid-template-columns:1fr}.kit-wow-guild dl>div{grid-template-columns:1fr;gap:2px}.kit-wow-banners li,.kit-wow-banner{width:100%}.kit-wow-hero .nb-btn--lg{width:100%}.kit-wow-nav ul{flex-wrap:nowrap;overflow-x:auto;gap:20px}.kit-wow-nav a{white-space:nowrap}}
+@media (max-width:960px){.kit-wow-about,.kit-wow-guilds,.kit-wow-paths{grid-template-columns:1fr}.kit-wow .kit-wow-steps,.kit-wow .kit-wow-rules{grid-template-columns:repeat(2,minmax(0,1fr))}.kit-wow-cards--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.kit-wow .kit-wow-steps,.kit-wow .kit-wow-rules,.kit-wow-cards--three{grid-template-columns:1fr}.kit-wow-guild dl>div{grid-template-columns:1fr;gap:2px}.kit-wow-banners li,.kit-wow-banner{width:100%}.kit-wow-hero .nb-btn--lg{width:100%}}
 .kit-wow-hero .nb-eyebrow{line-height:1.6}
-@media (max-width:560px){.kit-wow-nav ul{scrollbar-width:none}.kit-wow-guild h3 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:560px){.kit-wow-guild h3 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}

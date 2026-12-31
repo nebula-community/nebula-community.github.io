@@ -152,9 +152,9 @@ Ogni cartella genera una pagina, ad esempio `/giochi/wow-forever`. **Un file man
 | File | Tab | Chi lo aggiorna | Frequenza |
 |---|---|---|---|
 | `landing.json` | testi della pagina: hero, Chi siamo, le due gilde, percorsi, Discord, valori, chiusura | Presidente / GM | raramente |
-| `game.json` | card, **SEO**, tab «In pratica», Il patto, regole loot, **fazioni** | Presidente / GM | raramente |
+| `game.json` | card, **SEO**, menu (`tabs`), ruoli, primo giorno, regole loot, **fazioni** | Presidente / GM | raramente |
 | `recruitment.json` | Chi cerchiamo, badge in testata | officers | quando cambiano le priorità |
-| `application.json` | Come entrare → video obbligatori, modulo Google e percorso di candidatura | officers | raramente |
+| `application.json` | Come partecipare → video obbligatori, modulo Google e percorso di candidatura | officers | raramente |
 | `roster.json` | Roster | officers | a ogni cambio di roster |
 | `progress.json` | Progress | officers | dopo ogni first kill |
 | `loot.json` | Loot | officers | dopo ogni serata |
@@ -180,11 +180,11 @@ Scheda NEBULAH, frase «Per i raid cerchiamo…», card Tank/Healer/DPS e tabell
 - **roles** (etichette delle card), **targets** (posti nel Roster) e **classes** (elenco di classi e spec) cambiano di rado.
 
 #### Tab, testi e galleria (`game.json` → `tabs`, `copy`, `hero`)
-- **`tabs`:** ordine ed etichette delle tab. Togli una voce per nasconderla; `id` validi: `info pact faq ranks recruitment join progress roster loot calendar gallery`.
+- **`tabs`:** è l’unico menu della pagina (ordine ed etichette); si vede una scheda alla volta. Togli una voce per nasconderla; `id` validi: `chi-siamo gilde recruitment join discord valori faq ranks progress roster loot calendar gallery`.
 - **Dati d’esempio:** finché `progress.json` o `roster.json` hanno `"example": true` le rispettive tab non compaiono; finché lo ha `loot.json` si vedono solo le regole, senza tabella. Metti i dati veri e togli il campo.
 - **SEO (`game.json` → `seo`):** titolo e descrizione che compaiono su Google e nelle anteprime dei link.
-- **`copy`:** i titoli e i testi introduttivi di ogni tab, ad esempio `copy.loot.title` o `copy.join.steps` (i tre passi di "Come entrare").
-- **Candidatura:** in `application.json`, `playlistUrl` è il link alla playlist YouTube, `requiredVideos` contiene titolo, descrizione (`text`) e `url` dei video obbligatori; `formUrl` è il modulo ufficiale Google Forms. `lead`, `videosTitle`, `videosIntro`, `formTitle`, `intro`, `note`, `after` (titolo e testo di ogni passaggio) e `closing` sono i contenuti della pagina. Nei passi `copy.join.steps`, `link: "discord"`, `"playlist"` o `"form"` e `linkLabel` aggiungono il relativo pulsante.
+- **`copy`:** i titoli e i testi introduttivi di ogni tab, ad esempio `copy.loot.title` o `copy.info.firstDayTitle`. I testi di Chi siamo, gilde, percorsi, Discord e valori stanno in `landing.json`.
+- **Candidatura:** in `application.json`, `playlistUrl` è il link alla playlist YouTube, `requiredVideos` contiene titolo, descrizione (`text`) e `url` dei video obbligatori; `formUrl` è il modulo ufficiale Google Forms. `lead`, `videosTitle`, `videosIntro`, `formTitle`, `intro`, `note`, `after` (titolo e testo di ogni passaggio) e `closing` sono i contenuti della pagina.
 - **`hero`:** l’immagine in testata (i testi stanno in `landing.json` → `hero`).
 - **Galleria (`gallery.json`):** le immagini stanno in `media/gallery/<slug>/`, con nomi numerati `01-…`, `02-…`. Nel sito reale, se `items` è vuoto il build prende da solo tutte le immagini della cartella; compila `items` solo per aggiungere didascalie o cambiare l'ordine.
 

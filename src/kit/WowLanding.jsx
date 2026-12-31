@@ -20,9 +20,10 @@ function SectionHead({ title, lead }) {
   return <div className="kit-head"><h2 className="kit-h2">{title}</h2>{lead && <p className="kit-lead">{lead}</p>}</div>;
 }
 
-function WowHero({ image }) {
+function WowHero({ image, openTab }) {
   const { Badge, Button } = DS_L;
   const L = NB_WOW.landing, H = L.hero;
+  const go = (h) => (e) => { e.preventDefault(); openTab(h); };
   return <section className="kit-ghero kit-wow-hero" style={{ backgroundImage: `url(${image})` }} data-screen-label="Game page">
     <div className="kit-container kit-ghero__in">
       <nav className="kit-crumbs" aria-label="Percorso"><a href={NB_HREF('home')}>Nebula Inn</a><span aria-hidden="true">/</span><a href={NB_HREF('games')}>Giochi</a><span aria-hidden="true">/</span><span aria-current="page">WoW Forever</span></nav>
@@ -31,21 +32,15 @@ function WowHero({ image }) {
       <p className="kit-wow-hero__sub">{H.subtitle}</p>
       <p className="kit-lead">{H.text}</p>
       <ul className="kit-wow-banners">{L.guilds.list.map((g) => { const f = FACTION[g.faction];
-        return <li key={g.id}><a className={'kit-wow-banner kit-fac--' + f.key} href={wowAnchor(g.id)}><DS_L.Icon name={f.icon} size={22} /><span><b>{g.name}</b><small>{g.faction} · {g.kind}</small></span></a></li>; })}</ul>
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}><DiscordButton>{H.ctaDiscord}</DiscordButton><Button size="lg" variant="secondary" iconRight="arrow-down" href={wowAnchor('gilde')}>{H.ctaGuilds}</Button></div>
+        return <li key={g.id}><a className={'kit-wow-banner kit-fac--' + f.key} href={wowAnchor(g.id)} onClick={go(g.id)}><DS_L.Icon name={f.icon} size={22} /><span><b>{g.name}</b><small>{g.faction} · {g.kind}</small></span></a></li>; })}</ul>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}><DiscordButton>{H.ctaDiscord}</DiscordButton><Button size="lg" variant="secondary" iconRight="arrow-down" href={wowAnchor('gilde')} onClick={go('gilde')}>{H.ctaGuilds}</Button></div>
     </div>
   </section>;
 }
 
-function WowSectionNav() {
-  const L = NB_WOW.landing;
-  const items = [['chi-siamo', L.about.title], ['gilde', 'Le due gilde'], ['come-partecipare', L.paths.title], ['discord', 'Discord'], ['valori', 'Valori'], ['dettagli', L.details.title]];
-  return <nav className="kit-wow-nav" aria-label="In questa pagina"><ul className="kit-container">{items.map(([id, t]) => <li key={id}><a href={wowAnchor(id)}>{t}</a></li>)}</ul></nav>;
-}
-
 function WowAbout() {
   const A = NB_WOW.landing.about;
-  return <section className="kit-wow-sec" id="chi-siamo">
+  return <section className="kit-wow-sec">
     <div className="kit-container" style={{ display: 'grid', gap: 36 }}>
       <div className="kit-wow-about">
         <div style={{ display: 'grid', gap: 16 }}>
@@ -77,9 +72,10 @@ function WowPositions({ openTab }) {
 function WowGuilds({ openTab }) {
   const { Icon } = DS_L;
   const G = NB_WOW.landing.guilds;
-  return <section className="kit-wow-sec kit-wow-sec--alt" id="gilde">
+  return <section className="kit-wow-sec">
     <div className="kit-container">
       <SectionHead title={G.title} lead={G.lead} />
+      <ul className="kit-wow-server" aria-label="Server">{NB_DATA.wow.spec.map(([k, v]) => <li key={k}><span>{k}</span>{v}</li>)}</ul>
       <div className="kit-wow-guilds">{G.list.map((g) => { const f = FACTION[g.faction];
         return <article key={g.id} id={g.id} className={'kit-wow-guild kit-fac--' + f.key} aria-labelledby={g.id + '-t'}>
           <header>
@@ -99,11 +95,12 @@ function WowGuilds({ openTab }) {
   </section>;
 }
 
-function WowPaths({ openTab }) {
-  const { Icon, Button } = DS_L;
-  const P = NB_WOW.landing.paths;
-  return <section className="kit-wow-sec" id="come-partecipare">
-    <div className="kit-container" style={{ display: 'grid', gap: 40 }}>
+// How to get in: the two paths, the application (videos, form, what happens next) and the first day. Said once, here.
+function WowJoin() {
+  const { Icon, Card, Button } = DS_L;
+  const P = NB_WOW.landing.paths, C = NB_WOW.copy, A = NB_WOW.application;
+  return <section className="kit-wow-sec">
+    <div className="kit-container" style={{ display: 'grid', gap: 48 }}>
       <div>
         <SectionHead title={P.title} lead={P.lead} />
         <div className="kit-wow-paths">{P.list.map((p) => <article key={p.id} className="kit-wow-path">
@@ -114,10 +111,18 @@ function WowPaths({ openTab }) {
           <p className="kit-note"><Icon name="info" size={18} /><span>{p.note}</span></p>
         </article>)}</div>
       </div>
-      <div style={{ display: 'grid', gap: 18 }}>
+      <div style={{ display: 'grid', gap: 16 }}>
         <h3 className="kit-h3">{P.stepsTitle}</h3>
-        <ol className="kit-wow-steps">{P.steps.map((s, i) => <li key={s.title}><span className="kit-step__n" aria-hidden="true">0{i + 1}</span><h4>{s.title}</h4><p>{s.text}</p></li>)}</ol>
-        <div><Button icon="square-pen" variant="secondary" href={wowAnchor('join')} onClick={(e) => { e.preventDefault(); openTab('join'); }}>{P.stepsCta}</Button></div>
+        <p style={{ color: 'var(--text-1)', fontWeight: 600 }}>{P.stepsText}</p>
+        <p style={{ color: 'var(--text-2)' }}>{A.lead}</p>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}><DiscordButton>Entra nel Discord</DiscordButton><Button size="lg" variant="secondary" iconRight="external-link" href={A.playlistUrl} target="_blank" rel="noopener noreferrer">Guarda la playlist</Button></div>
+      </div>
+      <WowApplication />
+      <div style={{ display: 'grid', gap: 18 }}>
+        <h3 className="kit-h3">{C.info.firstDayTitle}</h3>
+        <ol className="kit-wow-steps">{NB_WOW.firstDay.map(([t, d], i) => <li key={t}><span className="kit-step__n" aria-hidden="true">0{i + 1}</span><h4>{t}</h4><p>{d}</p></li>)}</ol>
+        <p style={{ color: 'var(--text-2)' }}>{C.info.firstDayOutro}</p>
+        <p style={{ color: 'var(--text-2)' }}>{C.join.next}</p>
       </div>
     </div>
   </section>;
@@ -126,7 +131,7 @@ function WowPaths({ openTab }) {
 function WowDiscord() {
   const { Icon } = DS_L;
   const D = NB_WOW.landing.discord;
-  return <section className="kit-wow-sec kit-wow-sec--alt" id="discord">
+  return <section className="kit-wow-sec">
     <div className="kit-container">
       <div className="kit-wow-discord">
         <SectionHead title={D.title} lead={D.lead} />
@@ -139,12 +144,17 @@ function WowDiscord() {
 }
 
 function WowValues() {
+  const { Card, Icon } = DS_L;
+  const C = NB_WOW.copy;
   const V = NB_WOW.landing.values;
-  return <section className="kit-wow-sec" id="valori">
+  return <section className="kit-wow-sec">
     <div className="kit-container">
       <SectionHead title={V.title} lead={V.lead} />
-      <ul className="kit-wow-cards">{V.list.map((v) => <li key={v.title}><h3>{v.title}</h3><p>{v.text}</p></li>)}</ul>
+      <ul className="kit-wow-cards kit-wow-cards--three">{V.list.map((v) => <li key={v.title}><h3>{v.title}</h3><p>{v.text}</p></li>)}</ul>
       <p style={{ color: 'var(--text-2)', marginTop: 24, maxWidth: '70ch' }}>{V.note} <a href={NB_HREF('about/regolamento')}>Leggi il Regolamento</a>.</p>
+      <Card style={{ display: 'grid', gap: 14, marginTop: 32, maxWidth: 720 }}><h3 style={{ font: 'var(--type-h3)' }}>{C.pact.notForYouTitle}</h3>
+        <ul className="kit-list">{NB_DATA.wow.nonFa.map((t) => <li key={t}><Icon name="minus" /><span>{t}</span></li>)}</ul>
+        <p style={{ color: 'var(--text-3)', font: 'var(--type-small)' }}>{C.pact.notForYouNote}</p></Card>
     </div>
   </section>;
 }
@@ -160,4 +170,4 @@ function WowFinale() {
   </section>;
 }
 
-Object.assign(globalThis, { WowHero, WowSectionNav, WowAbout, WowGuilds, WowPaths, WowDiscord, WowValues, WowFinale });
+Object.assign(globalThis, { WowHero, WowAbout, WowGuilds, WowJoin, WowDiscord, WowValues, WowFinale });

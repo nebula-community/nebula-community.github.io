@@ -25,7 +25,6 @@
   },
   "signature": "— Gli Officers",
   "info": {
-    "who": [],
     "server": [
       {
         "label": "Regione",
@@ -38,30 +37,6 @@
       {
         "label": "Lingua",
         "value": "Italiano, sempre"
-      },
-      {
-        "label": "Focus",
-        "value": "NEBULAH: PvE Progress Softcore e Social · NEBULAA: Social"
-      },
-      {
-        "label": "Raid",
-        "value": "Solo NEBULAH: due sere a settimana, giorni da definire (esclusi lunedì e martedì)"
-      },
-      {
-        "label": "Orario",
-        "value": "Indicativamente 21:00–23:00, concluso entro mezzanotte"
-      },
-      {
-        "label": "Loot",
-        "value": "Sistema a crediti, comunicato prima della season"
-      },
-      {
-        "label": "Ricambi",
-        "value": "Roster allargato, con rotazioni delle presenze"
-      },
-      {
-        "label": "Fuori dai raid",
-        "value": "Dungeon, quest, professioni o semplicemente compagnia in vocale"
       }
     ],
     "factions": [
@@ -97,7 +72,7 @@
         "text": "Nome, fazione, due righe su di te. È il gesto più veloce per smettere di essere “quello nuovo”."
       },
       {
-        "title": "Leggi il patto",
+        "title": "Leggi il Regolamento",
         "text": "Pochi minuti, e sai come si sta in gilda."
       },
       {
@@ -111,38 +86,6 @@
     ]
   },
   "pact": {
-    "rules": [
-      {
-        "icon": "users",
-        "title": "Guild first",
-        "text": "Si gioca per il gruppo, non accanto al gruppo."
-      },
-      {
-        "icon": "heart-handshake",
-        "title": "Maturità",
-        "text": "Non l’anagrafe, la testa."
-      },
-      {
-        "icon": "eye",
-        "title": "Presenza, non presenzialismo",
-        "text": "Non servono le ore, serve farsi vedere."
-      },
-      {
-        "icon": "mic",
-        "title": "Vocali",
-        "text": "Parlare non è obbligatorio: stare in ascolto è già esserci."
-      },
-      {
-        "icon": "bell",
-        "title": "Avvisare",
-        "text": "Se ti assenti, dillo. Un’assenza comunicata si gestisce, l’inattività prolungata no."
-      },
-      {
-        "icon": "sprout",
-        "title": "Longevità",
-        "text": "Costruiamo qualcosa che regga negli anni."
-      }
-    ],
     "notForYou": [
       "Il nome del tuo personaggio è una battuta da chat pubblica",
       "Retail è ancora casa tua",
@@ -215,8 +158,12 @@
   "_factions": "active: la gilda esiste. raid: ha un progetto raid (compare in Roster e Progress). Le voci con onlyIf:\"multi\" compaiono solo con due fazioni attive, quelle con onlyIf:\"single\" solo con una.",
   "tabs": [
     {
-      "id": "info",
-      "label": "In pratica"
+      "id": "chi-siamo",
+      "label": "Chi siamo"
+    },
+    {
+      "id": "gilde",
+      "label": "Le gilde"
     },
     {
       "id": "recruitment",
@@ -224,11 +171,15 @@
     },
     {
       "id": "join",
-      "label": "Come candidarti"
+      "label": "Come partecipare"
     },
     {
-      "id": "pact",
-      "label": "Il patto"
+      "id": "discord",
+      "label": "Discord"
+    },
+    {
+      "id": "valori",
+      "label": "Valori"
     },
     {
       "id": "faq",
@@ -255,16 +206,13 @@
       "label": "Galleria"
     }
   ],
-  "_tabs": "Ordine ed etichette delle tab. Togli una voce per nasconderla. id validi: info pact faq ranks recruitment join progress roster loot calendar gallery. Progress e Roster restano nascoste finché i loro file hanno \"example\": true.",
+  "_tabs": "L’unico menu della pagina: ordine ed etichette. Si vede una scheda alla volta. Togli una voce per nasconderla. id validi: chi-siamo gilde recruitment join discord valori faq ranks progress roster loot calendar gallery. Progress e Roster restano nascoste finché i loro file hanno \"example\": true.",
   "copy": {
     "info": {
-      "title": "Come funziona, in pratica.",
-      "lead": "Server, serate e orari. A mezzanotte le attività sono concluse.",
       "firstDayTitle": "Il primo giorno, se vuoi un ordine",
       "firstDayOutro": "Il resto — wiki, novelle, i consigli del Finland — lo trovi quando ti serve. Questo non è un elenco di compiti: è una casa, e una casa si esplora col tempo."
     },
     "pact": {
-      "title": "Poche cose, e ognuna ha il suo motivo.",
       "notForYouTitle": "Non fa per te se…",
       "notForYouNote": "Nessuno di questi è un difetto: sono modi diversi di giocare, tutti legittimi."
     },
@@ -282,27 +230,6 @@
       "specsLead": "Classe per classe, le posizioni raid aperte. Se la tua non c’è, puoi candidarti come Social."
     },
     "join": {
-      "title": "Tre passi per entrare.",
-      "steps": [
-        {
-          "title": "Entra su Discord",
-          "text": "Entra nel server della comunità: da lì comincia il percorso di candidatura.",
-          "link": "discord",
-          "linkLabel": "Entra su Discord"
-        },
-        {
-          "title": "Guarda la playlist YouTube",
-          "text": "È obbligatorio guardare e comprendere i video FAQ, INFO e REGOLAMENTO prima di candidarti.",
-          "link": "playlist",
-          "linkLabel": "Guarda la playlist"
-        },
-        {
-          "title": "Compila il modulo Google",
-          "text": "Dopo i video, compila il modulo ufficiale Google Forms, indicato anche nel canale candidatura su Discord.",
-          "link": "form",
-          "linkLabel": "Compila la candidatura"
-        }
-      ],
       "next": "Il Registro della Locanda è aperto. — Gli Officers"
     },
     "progress": {

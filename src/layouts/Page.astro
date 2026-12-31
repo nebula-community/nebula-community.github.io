@@ -13,7 +13,7 @@ const data = { ...full, NB_DATA: { ...full.NB_DATA, chapters: full.NB_DATA.chapt
   {ssr ? (
     <Fragment>
       <App client:load ssr route={route} data={data} base={BASE} />
-      <noscript><style is:inline>.kit-reveal{opacity:1!important;transform:none!important}</style></noscript>
+      <noscript><style is:inline>.kit-reveal{opacity:1!important;transform:none!important}[role=tabpanel] [hidden]{display:block!important}</style></noscript>
     </Fragment>
   ) : (
     <Fragment>

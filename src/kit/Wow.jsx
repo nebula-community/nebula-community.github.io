@@ -128,32 +128,6 @@ function WowLoot() {
   </div>;
 }
 
-function WowInfo() {
-  const { Card, Icon } = DS_W;
-  const w = NB_DATA.wow;
-  const spec = [...w.spec, ...NB_WOW.extraSpec];
-  return <div style={{ display: 'grid', gap: 56 }}>
-    <div className="kit-two">
-      <div style={{ display: 'grid', gap: 20 }}>
-        <h2 className="kit-h2">{NB_WOW.copy.info.title}</h2>
-        <p className="kit-lead">{NB_WOW.copy.info.lead}</p>
-        <dl className="kit-spec">{spec.map(([k, v]) => <React.Fragment key={k}><dt>{k}</dt><dd>{v.includes('[[') ? <code style={{ fontFamily: 'var(--font-mono)', color: 'var(--warn)' }}>{v}</code> : v}</dd></React.Fragment>)}</dl>
-      </div>
-      <div style={{ display: 'grid', gap: 20 }}>
-        <Card style={{ display: 'grid', gap: 14 }}>
-          <div style={{ font: 'var(--type-h4)' }}>Chi fa cosa</div>
-          <ul className="kit-list">{NB_WOW.roles.map(([ic, t, d]) => <li key={t}><Icon name={ic} /><span><b>{t}</b> — {d.includes('[[') ? <>{d.split('[[')[0]}<code style={{ fontFamily: 'var(--font-mono)', color: 'var(--warn)' }}>[[{d.split('[[')[1].split(']]')[0]}]]</code>{d.split(']]')[1]}</> : d}</span></li>)}</ul>
-        </Card>
-      </div>
-    </div>
-    <div style={{ display: 'grid', gap: 20 }}>
-      <h3 style={{ font: 'var(--type-h3)' }}>{NB_WOW.copy.info.firstDayTitle}</h3>
-      <div className="kit-steps" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,220px),1fr))' }}>{NB_WOW.firstDay.map(([t, d], i) => <Card key={t} style={{ display: 'grid', gap: 8 }}><span className="kit-step__n">0{i + 1}</span><div style={{ font: 'var(--type-h4)' }}>{t}</div><p style={{ color: 'var(--text-2)', font: 'var(--type-small)' }}>{d}</p></Card>)}</div>
-      <p style={{ color: 'var(--text-2)' }}>{NB_WOW.copy.info.firstDayOutro}</p>
-    </div>
-  </div>;
-}
-
 function WowApplication() {
   const { Button, Card, Icon } = DS_W;
   const A = NB_WOW.application;
@@ -205,6 +179,10 @@ function WowRanks() {
       </Reveal>)}</div>
     </div>
     {R.note && <div className="kit-note"><Icon name="info" size={18} /><span>{R.note}</span></div>}
+    <Card style={{ display: 'grid', gap: 14 }}>
+      <h3 style={{ font: 'var(--type-h4)' }}>Chi fa cosa</h3>
+      <ul className="kit-list">{NB_WOW.roles.map(([ic, t, d]) => <li key={t}><Icon name={ic} /><span><b>{t}</b> — {d}</span></li>)}</ul>
+    </Card>
   </div>;
 }
 
@@ -391,4 +369,4 @@ function WowFaq() {
   </div>;
 }
 
-Object.assign(globalThis, { WOW_CLASSES, WowLoot, WowInfo, WowFaq, WowApplication, WowRanks, WowCalendar, WowRecruitment, WowRoster, WowProgress });
+Object.assign(globalThis, { WOW_CLASSES, WowLoot, WowFaq, WowApplication, WowRanks, WowCalendar, WowRecruitment, WowRoster, WowProgress });

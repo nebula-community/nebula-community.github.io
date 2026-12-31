@@ -112,7 +112,7 @@ function WowLoot() {
         <p style={{ font: 'var(--type-small)', color: 'var(--text-3)' }}>La categoria si annuncia prima del roll. I leggendari li assegna il council, e costano 2 crediti su ogni pezzo della catena.</p>
       </Card>
     </div>
-    <div style={{ display: 'grid', gap: 14 }}>
+    {data && !data.example && <div style={{ display: 'grid', gap: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <h3 style={{ font: 'var(--type-h3)' }}>Crediti</h3>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -124,18 +124,15 @@ function WowLoot() {
       {!data ? [0, 1, 2].map(i => <Skeleton key={i} height={64} radius={12} />) :
         <div className="kit-raids">{seasons.map((s, i) => <LootTable key={s.season + i} data={s} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />)}</div>}
       <div className="kit-note"><Icon name="file-pen-line" size={18} /><span>Gli officers aggiornano un solo file dopo ogni serata: <code style={{ fontFamily: 'var(--font-mono)' }}>content/games/wow-forever/loot.json</code> nel repository, oppure i fogli <b>roster</b> e <b>awards</b> su Google Sheets. I totali li calcola il sito: si scrivono solo i pezzi assegnati. Se la tua riga non torna, scrivilo nel topic loot su Discord.</span></div>
-    </div>
+    </div>}
   </div>;
 }
 
 function WowInfo() {
-  const { Card, Badge, Icon } = DS_W;
+  const { Card, Icon } = DS_W;
   const w = NB_DATA.wow;
   const spec = [...w.spec, ...NB_WOW.extraSpec];
   return <div style={{ display: 'grid', gap: 56 }}>
-    <div className="kit-grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,260px),1fr))' }}>
-      {NB_WOW.who.map(([t, d], i) => <Reveal key={t} delay={i * 70}><Card style={{ display: 'grid', gap: 10, height: '100%' }}><div style={{ font: 'var(--type-h4)' }}>{t}</div><p style={{ color: 'var(--text-2)' }}>{d}</p></Card></Reveal>)}
-    </div>
     <div className="kit-two">
       <div style={{ display: 'grid', gap: 20 }}>
         <h2 className="kit-h2">{NB_WOW.copy.info.title}</h2>
@@ -143,18 +140,6 @@ function WowInfo() {
         <dl className="kit-spec">{spec.map(([k, v]) => <React.Fragment key={k}><dt>{k}</dt><dd>{v.includes('[[') ? <code style={{ fontFamily: 'var(--font-mono)', color: 'var(--warn)' }}>{v}</code> : v}</dd></React.Fragment>)}</dl>
       </div>
       <div style={{ display: 'grid', gap: 20 }}>
-        <Card style={{ display: 'grid', gap: 14 }}>
-          {NB_WOW.factionMode === 'multi' ? <>
-          <div className="nb-eyebrow">Le due bandiere</div>
-          <div style={{ font: 'var(--type-h3)' }}>In gioco le fazioni non si parlano. Noi sì.</div>
-          <p style={{ color: 'var(--text-2)' }}>Nebulaa e Nebulah hanno gli stessi ruoli su Discord, le stesse regole e lo stesso standard nei raid: cambia la bandiera, non la casa. Puoi tenere personaggi su entrambe — qui non è tradimento.</p>
-          </> : <>
-          <div className="nb-eyebrow">La bandiera</div>
-          <div style={{ font: 'var(--type-h3)' }}>{NB_WOW.factions[0].name}, in {NB_WOW.factions[0].faction}.</div>
-          <p style={{ color: 'var(--text-2)' }}>Oggi la gilda è una. Se ne nasce una seconda sull’altra bandiera, avrà gli stessi ruoli su Discord, le stesse regole e lo stesso standard nei raid: cambia la bandiera, non la casa.</p>
-          </>}
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{NB_WOW.factions.map(x => <Badge key={x.name} tone="accent">{x.name} · {x.faction}</Badge>)}</div>
-        </Card>
         <Card style={{ display: 'grid', gap: 14 }}>
           <div style={{ font: 'var(--type-h4)' }}>Chi fa cosa</div>
           <ul className="kit-list">{NB_WOW.roles.map(([ic, t, d]) => <li key={t}><Icon name={ic} /><span><b>{t}</b> — {d.includes('[[') ? <>{d.split('[[')[0]}<code style={{ fontFamily: 'var(--font-mono)', color: 'var(--warn)' }}>[[{d.split('[[')[1].split(']]')[0]}]]</code>{d.split(']]')[1]}</> : d}</span></li>)}</ul>
@@ -278,14 +263,14 @@ const PRIO = { high: ['Priorità', 'accent'], open: ['Aperto', 'ok'], low: ['Pri
 function WowRecruitment() {
   const { Badge, Icon, Card } = DS_W;
   const R = NB_WOW.recruitment;
-  const active = NB_WOW.factions.map(x => x.name);
+  const active = NB_WOW.raidFactions.map(x => x.name);
   const roster = NB_WOW.roster.players.filter(p => active.includes(p.faction));
   const wanted = (r) => r.wanted != null ? r.wanted : Math.max(0, (R.targets[r.role] || 0) - roster.filter(p => p.role === r.role).length);
   const classes = [...R.classes].sort((a, b) => (b.wanted ?? 0) - (a.wanted ?? 0));
   return <div style={{ display: 'grid', gap: 40 }}>
     <div className="kit-recruit">
       <div style={{ display: 'grid', gap: 12 }}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{R.open ? <Badge tone="ok" dot>Reclutamento aperto</Badge> : <Badge>Reclutamento chiuso</Badge>}{R.open && R.highlight && <Badge tone="accent">{R.highlight}</Badge>}</div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{R.open ? <Badge tone="ok" dot>Reclutamento aperto</Badge> : <Badge>Reclutamento chiuso</Badge>}</div>
         <h2 className="kit-h2">{R.headline}</h2>
         <p className="kit-lead">{R.text}</p>
       </div>
@@ -297,7 +282,7 @@ function WowRecruitment() {
         </div>; })}</div>
       <p style={{ color: 'var(--text-3)', font: 'var(--type-small)' }}>{R.social}</p>
     </div>
-    {(R.requirements || []).length > 0 && <Card style={{ display: 'grid', gap: 14 }}><div style={{ font: 'var(--type-h3)' }}>Cosa chiediamo a tutti.</div>
+    {(R.requirements || []).length > 0 && <Card style={{ display: 'grid', gap: 14 }}><div style={{ font: 'var(--type-h3)' }}>Requisiti di NEBULAH.</div>
       <ul className="kit-list">{R.requirements.map(t => <li key={t}><Icon name="check" /><span>{t}</span></li>)}</ul></Card>}
     <WowClassFill />
     <div style={{ display: 'grid', gap: 18 }}>
@@ -316,7 +301,7 @@ function WowRecruitment() {
 }
 
 // La gilda per classe: every character in the guild, one cell each (from scripts/sync-roster.mjs).
-// Solid = ranks 1–5 (`max` is the target per class) · light = the other ranks.
+// Solid = the ranks listed in rosterSync.ranks (`max` is the target per class) · light = the other ranks.
 function WowClassFill() {
   const R = NB_WOW.recruitment, S = R.rosterSync;
   if (!S) return null;
@@ -331,13 +316,13 @@ function WowClassFill() {
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
       <div className="kit-head" style={{ marginBottom: 0 }}><h3 className="kit-h2" style={{ fontSize: 'var(--fs-30)' }}>La gilda per classe.</h3>
         <p className="kit-lead">Tutti i personaggi in gilda, classe per classe{S.members ? ` (${S.members} in tutto)` : ''}. La linea segna l’obiettivo di {max} per classe, in rosso chi è oltre. Dati dall’armory, aggiornati ogni giorno (ultimo cambiamento il {when}).</p></div>
-      <div className="kit-legend"><span><i className="kit-fill__sw" />Rank 1–5</span><span><i className="kit-fill__sw is-other" />Altri rank</span></div>
+      <div className="kit-legend"><span><i className="kit-fill__sw" />Rank {S.ranks}</span><span><i className="kit-fill__sw is-other" />Altri rank</span></div>
     </div>
     <div className="kit-fill" role="table" aria-label="Personaggi in gilda per classe">
       {rows.map(({ c, n, t }) => { const [label, color] = WOW_CLASSES[c];
-        return <div key={c} className="kit-fill__row" role="row" style={{ '--c': color }} title={`${label}: ${t} in gilda · ${n} dal Rank 1 al 5`}>
+        return <div key={c} className="kit-fill__row" role="row" style={{ '--c': color }} title={`${label}: ${t} in gilda · ${n} nei Rank ${S.ranks}`}>
           <span role="rowheader" className="kit-fill__label">{label}</span>
-          <span role="cell" className="kit-fill__bar" style={{ gridTemplateColumns: `repeat(${cols},1fr)` }} aria-label={`${t} in gilda, ${n} dal Rank 1 al 5`}>{Array.from({ length: cols }, (_, i) => <i key={i} className={[i < n ? 'is-on' : i < t ? 'is-other' : '', i === max && 'is-cap'].filter(Boolean).join(' ') || undefined} />)}</span>
+          <span role="cell" className="kit-fill__bar" style={{ gridTemplateColumns: `repeat(${cols},1fr)` }} aria-label={`${t} in gilda, ${n} nei Rank ${S.ranks}`}>{Array.from({ length: cols }, (_, i) => <i key={i} className={[i < n ? 'is-on' : i < t ? 'is-other' : '', i === max && 'is-cap'].filter(Boolean).join(' ') || undefined} />)}</span>
           <span role="cell" className="kit-fill__val"><b>{t}</b>/{max}{t > max && <em className="kit-fill__over" title={`${t - max} oltre i ${max}`}>+{t - max}</em>}</span>
         </div>; })}
     </div>
@@ -347,14 +332,14 @@ function WowClassFill() {
 function WowRoster() {
   const { Tabs, Badge, Icon } = DS_W;
   const R = NB_WOW.roster, T = NB_WOW.recruitment.targets;
-  const facs = NB_WOW.factions.map(x => x.name);
+  const facs = NB_WOW.raidFactions.map(x => x.name);
   const [f, setF] = React.useState(facs[0]);
   const list = R.players.filter(p => p.faction === f);
   const roles = ['tank', 'healer', 'dps'];
   return <div style={{ display: 'grid', gap: 28 }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
       <div className="kit-head" style={{ marginBottom: 0 }}><h2 className="kit-h2">{NB_WOW.copy.roster.title}</h2><p className="kit-lead">{NB_WOW.copy.roster.lead}</p></div>
-      <div style={{ display: 'grid', gap: 8, justifyItems: 'end' }}>{facs.length > 1 ? <Tabs tabs={NB_WOW.factions.map(x => ({ value: x.name, label: x.name + ' · ' + x.faction }))} value={f} onChange={setF} /> : <Badge tone="accent">{NB_WOW.factions[0].name} · {NB_WOW.factions[0].faction}</Badge>}
+      <div style={{ display: 'grid', gap: 8, justifyItems: 'end' }}>{facs.length > 1 ? <Tabs tabs={NB_WOW.raidFactions.map(x => ({ value: x.name, label: x.name + ' · ' + x.faction }))} value={f} onChange={setF} /> : <Badge tone="accent">{NB_WOW.raidFactions[0].name} · {NB_WOW.raidFactions[0].faction}</Badge>}
         <div style={{ display: 'flex', gap: 8 }}>{R.example && <Badge tone="placeholder">Dati d’esempio</Badge>}<Badge>Agg. {R.updated}</Badge></div></div>
     </div>
     <div className="kit-roster">{roles.map(r => { const ps = list.filter(p => p.role === r).sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name)); const need = T[r]; const pct = Math.min(100, ps.length / need * 100);
@@ -373,7 +358,7 @@ const killDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? new Date(v + 'T12:
 function WowProgress() {
   const { Badge, Icon } = DS_W;
   const P = NB_WOW.progress;
-  const facs = NB_WOW.factions.map(x => x.name);
+  const facs = NB_WOW.raidFactions.map(x => x.name);
   const short = (fac) => facs.length > 1 ? (fac.slice(-1) === 'a' ? 'A' : 'O') + ' ' : '';
   const anyDate = P.instances.some(ins => (ins.bosses || []).some(b => facs.some(fac => killDate(b[fac]))));
   return <div style={{ display: 'grid', gap: 28 }}>
@@ -383,7 +368,7 @@ function WowProgress() {
         <div className="kit-prog__cover" style={{ backgroundImage: ins.cover ? `url(${ins.cover})` : undefined }}><div><div className="nb-eyebrow" style={{ color: '#FDA877' }}>{ins.size ? ins.size + ' giocatori' : 'In arrivo'}</div><div className="kit-prog__name">{ins.name}</div></div></div>
         {ins.locked ? <div className="kit-prog__body" style={{ color: 'var(--text-3)' }}>Si apre con la prossima fase.</div> :
         <div className="kit-prog__body">
-          <div className="kit-prog__sum">{NB_WOW.factions.map(x => x.name).map(fac => <div key={fac}><div style={{ display: 'flex', justifyContent: 'space-between', font: '500 14px/1 var(--font-body)' }}><span>{fac}</span><span style={{ fontFamily: 'var(--font-mono)' }}>{k(fac)}/{tot}</span></div><div className="kit-roster__bar"><i style={{ width: (k(fac) / tot * 100) + '%' }} /></div></div>)}</div>
+          <div className="kit-prog__sum">{facs.map(fac => <div key={fac}><div style={{ display: 'flex', justifyContent: 'space-between', font: '500 14px/1 var(--font-body)' }}><span>{fac}</span><span style={{ fontFamily: 'var(--font-mono)' }}>{k(fac)}/{tot}</span></div><div className="kit-roster__bar"><i style={{ width: (k(fac) / tot * 100) + '%' }} /></div></div>)}</div>
           <ol className="kit-prog__bosses">{ins.bosses.map((b, i) => { const dates = facs.filter(fac => killDate(b[fac])).map(fac => short(fac) + killDate(b[fac]));
             return <li key={b.name}><span className="kit-table__dim" style={{ fontFamily: 'var(--font-mono)', fontSize: 13 }}>{String(i + 1).padStart(2, '0')}</span>
               <span className="kit-prog__boss">{b.name}{dates.length > 0 && <small className="kit-prog__d">{dates.join(' · ')}</small>}</span>
@@ -406,4 +391,4 @@ function WowFaq() {
   </div>;
 }
 
-Object.assign(globalThis, { WowLoot, WowInfo, WowFaq, WowApplication, WowRanks, WowCalendar, WowRecruitment, WowRoster, WowProgress });
+Object.assign(globalThis, { WOW_CLASSES, WowLoot, WowInfo, WowFaq, WowApplication, WowRanks, WowCalendar, WowRecruitment, WowRoster, WowProgress });

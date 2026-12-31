@@ -13,17 +13,11 @@
   "card": {
     "image": "media/art/004-b-il-neon-fra-noi.webp",
     "logo": "media/sections/wow-forever-card-logo.avif",
-    "description": "Nebulah, la gilda della Nebula Inn. Oggi in Orda, con la porta aperta a una seconda bandiera."
+    "description": "NEBULA, la community italiana di WoW Forever: NEBULAH sull’Orda, NEBULAA sull’Alleanza, un solo Discord."
   },
   "hero": {
     "image": "media/art/004-b-il-neon-fra-noi.webp",
-    "lead": "Stesso Discord, stesse regole, stessa gente.",
-    "badges": [
-      "MMO",
-      "PvE"
-    ],
-    "ctaApply": "Candidati",
-    "ctaDiscord": "Apri la sezione su Discord"
+    "lead": "Una community, due fazioni, un solo ambiente."
   },
   "links": {
     "discord": "[[LINK SEZIONE]]",
@@ -31,30 +25,7 @@
   },
   "signature": "— Gli Officers",
   "info": {
-    "who": [
-      {
-        "title": "Nebulah, in Orda",
-        "text": "Oggi la gilda è una, in Orda. La casa è pronta per una seconda bandiera: se nasce, stesso Discord, stesse regole, stessa gente.",
-        "onlyIf": "single"
-      },
-      {
-        "title": "Due gilde, una sola casa",
-        "text": "Nebulaa tiene la bandiera dell’Alleanza, Nebulah quella dell’Orda. Stesso Discord, stesse regole, stessa gente.",
-        "onlyIf": "multi"
-      },
-      {
-        "title": "Adulti, sul serio",
-        "text": "La maggior parte di noi ha passato i trenta: lavoro, famiglia, una sveglia che suona presto. Si gioca intorno alla vita, non contro."
-      },
-      {
-        "title": "Venticinque anni di MMO alle spalle",
-        "text": "Abbiamo visto community nascere bene e finire male: sappiamo cosa rompe un gruppo, e lo teniamo fuori dalla porta."
-      },
-      {
-        "title": "PvE dal casual al progress",
-        "text": "I boss si provano sul serio, il gioco resta un gioco. Anche quando qualcuno pulla per sbaglio."
-      }
-    ],
+    "who": [],
     "server": [
       {
         "label": "Regione",
@@ -70,15 +41,15 @@
       },
       {
         "label": "Focus",
-        "value": "PvE, dal casual al progress"
+        "value": "NEBULAH: PvE Progress Softcore e Social · NEBULAA: Social"
       },
       {
         "label": "Raid",
-        "value": "Due sere a settimana, [[GIORNI-RAID]]"
+        "value": "Solo NEBULAH: due sere a settimana, giorni da definire (esclusi lunedì e martedì)"
       },
       {
         "label": "Orario",
-        "value": "Dopo le 20:00, si chiude entro le 24:00"
+        "value": "Indicativamente 21:00–23:00, concluso entro mezzanotte"
       },
       {
         "label": "Loot",
@@ -86,11 +57,11 @@
       },
       {
         "label": "Ricambi",
-        "value": "Ne teniamo apposta: se entri alle 21:15 o stacchi prima, il raid va avanti lo stesso"
+        "value": "Roster allargato, con rotazioni delle presenze"
       },
       {
         "label": "Fuori dai raid",
-        "value": "Gente collegata dal tardo pomeriggio fino a notte: dungeon, quest, professioni, o solo il Fuoco acceso in vocale"
+        "value": "Dungeon, quest, professioni o semplicemente compagnia in vocale"
       }
     ],
     "factions": [
@@ -107,7 +78,7 @@
       {
         "icon": "crown",
         "title": "I GM",
-        "text": "Il GM della community segue entrambe le gilde su Discord; in gioco ogni gilda ha il suo GM ([[GM-SECONDA-GILDA]])."
+        "text": "Il GM della community segue entrambe le gilde su Discord; in gioco ogni gilda ha il suo GM."
       },
       {
         "icon": "shield",
@@ -126,12 +97,12 @@
         "text": "Nome, fazione, due righe su di te. È il gesto più veloce per smettere di essere “quello nuovo”."
       },
       {
-        "title": "Leggi il Patto",
-        "text": "Dieci minuti, e sai come giochiamo il loot prima che ti serva saperlo davvero."
+        "title": "Leggi il patto",
+        "text": "Pochi minuti, e sai come si sta in gilda."
       },
       {
-        "title": "Guarda il calendario",
-        "text": "E iscriviti alla prossima serata che ti torna."
+        "title": "Guarda le attività",
+        "text": "E segnati alla prossima che ti torna."
       },
       {
         "title": "Entra in un vocale",
@@ -164,7 +135,7 @@
       {
         "icon": "bell",
         "title": "Avvisare",
-        "text": "Se sparisci per un mese va benissimo, basta dirlo."
+        "text": "Se ti assenti, dillo. Un’assenza comunicata si gestisce, l’inattività prolungata no."
       },
       {
         "icon": "sprout",
@@ -177,7 +148,8 @@
       "Retail è ancora casa tua",
       "Passi il tempo a confrontare Forever con retail",
       "Cerchi la mentalità da Mitico+",
-      "Conta solo il gear score"
+      "Conta solo il gear score",
+      "Cerchi un posto di passaggio o un appoggio per un’altra gilda"
     ]
   },
   "loot": {
@@ -230,19 +202,29 @@
     {
       "name": "Nebulah",
       "faction": "Orda",
-      "active": true
+      "active": true,
+      "raid": true
     },
     {
       "name": "Nebulaa",
       "faction": "Alleanza",
-      "active": false
+      "active": true,
+      "raid": false
     }
   ],
-  "_factions": "Metti active:true su Nebulaa quando nasce la gilda in Alleanza: roster, progress, reclutamento e testi si adattano da soli. Le voci con onlyIf:\"multi\" compaiono solo con due fazioni attive, quelle con onlyIf:\"single\" solo con una.",
+  "_factions": "active: la gilda esiste. raid: ha un progetto raid (compare in Roster e Progress). Le voci con onlyIf:\"multi\" compaiono solo con due fazioni attive, quelle con onlyIf:\"single\" solo con una.",
   "tabs": [
     {
       "id": "info",
-      "label": "Info"
+      "label": "In pratica"
+    },
+    {
+      "id": "recruitment",
+      "label": "Chi cerchiamo"
+    },
+    {
+      "id": "join",
+      "label": "Come candidarti"
     },
     {
       "id": "pact",
@@ -255,14 +237,6 @@
     {
       "id": "ranks",
       "label": "Ranghi"
-    },
-    {
-      "id": "recruitment",
-      "label": "Chi cerchiamo"
-    },
-    {
-      "id": "join",
-      "label": "Come entrare"
     },
     {
       "id": "progress",
@@ -281,11 +255,11 @@
       "label": "Galleria"
     }
   ],
-  "_tabs": "Ordine ed etichette delle tab. Togli una voce per nasconderla. id validi: info pact faq ranks recruitment join progress roster loot calendar gallery.",
+  "_tabs": "Ordine ed etichette delle tab. Togli una voce per nasconderla. id validi: info pact faq ranks recruitment join progress roster loot calendar gallery. Progress e Roster restano nascoste finché i loro file hanno \"example\": true.",
   "copy": {
     "info": {
-      "title": "I numeri prima delle promesse.",
-      "lead": "Così capisci subito se ti torna. Sull’orario siamo seri: a mezzanotte si smette davvero. Si tira fino all’una solo quando il boss è al tre per cento — e succede due volte l’anno.",
+      "title": "Come funziona, in pratica.",
+      "lead": "Server, serate e orari. A mezzanotte le attività sono concluse.",
       "firstDayTitle": "Il primo giorno, se vuoi un ordine",
       "firstDayOutro": "Il resto — wiki, novelle, i consigli del Finland — lo trovi quando ti serve. Questo non è un elenco di compiti: è una casa, e una casa si esplora col tempo."
     },
@@ -305,7 +279,7 @@
     },
     "recruitment": {
       "specsTitle": "Tutte le combinazioni.",
-      "specsLead": "Classe per classe, spec per spec. Se la tua non è in priorità, candidati lo stesso: si parla con le persone, non con le caselle."
+      "specsLead": "Classe per classe, le posizioni raid aperte. Se la tua non c’è, puoi candidarti come Social."
     },
     "join": {
       "title": "Tre passi per entrare.",
@@ -350,7 +324,11 @@
     },
     "gallery": {
       "title": "Galleria.",
-      "lead": "Serate, first kill e momenti della gilda."
+      "lead": "Illustrazioni della Nebula Inn."
     }
+  },
+  "seo": {
+    "title": "Gilda italiana WoW Forever, Orda e Alleanza | NEBULA · Nebula Inn",
+    "description": "NEBULA, community italiana di WoW Forever: NEBULAH (Orda) con PvE Progress e Social, NEBULAA (Alleanza) Social. Un solo Discord, reclutamento aperto."
   }
 }

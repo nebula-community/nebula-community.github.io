@@ -11,8 +11,16 @@ content:
     fields:
       - { name: open, label: Reclutamento aperto, type: boolean }
       - { name: headline, label: Titolo, type: string }
-      - { name: text, label: Testo, type: text }
-      - { name: highlight, label: Badge in evidenza (es. Priorità DPS), type: string }
+      - name: positions
+        label: Posizioni raid aperte (l’unico elenco da aggiornare)
+        type: object
+        list: true
+        fields:
+          - { name: class, label: Classe, type: select, options: { values: [warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid] } }
+          - { name: spec, label: Spec in inglese (vuoto = qualsiasi), type: string }
+          - { name: count, label: Quanti, type: number }
+      - { name: social, label: Candidature Social, type: text }
+      - { name: requirements, label: Requisiti di NEBULAH, type: string, list: true }
       - name: roles
         label: Ruoli
         type: object
@@ -20,8 +28,6 @@ content:
         fields:
           - { name: role, label: Ruolo, type: select, options: { values: [tank, healer, dps] } }
           - { name: label, label: Etichetta, type: string }
-          - { name: priority, label: Priorità, type: select, options: { values: [high, open, closed] } }
-          - { name: wanted, label: Quanti cerchiamo (vuoto = automatico), type: number }
       - name: targets
         label: Posti nel roster raid
         type: object
@@ -35,7 +41,6 @@ content:
         list: true
         fields:
           - { name: class, label: Classe, type: select, options: { values: [warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid] } }
-          - { name: note, label: Nota, type: string }
           - name: specs
             label: Spec
             type: object
@@ -43,7 +48,6 @@ content:
             fields:
               - { name: name, label: Spec, type: string }
               - { name: role, label: Ruolo, type: select, options: { values: [tank, healer, dps] } }
-              - { name: priority, label: Priorità, type: select, options: { values: [high, open, closed] } }
   - name: roster
     label: WoW Forever · Roster
     type: file

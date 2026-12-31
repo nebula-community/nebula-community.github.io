@@ -44,6 +44,27 @@ export async function loadContent() {
   const paras = (md) => md.trim().split(/\n\s*\n/).map((s) => s.replace(/\n/g, ' ').trim());
   const dm = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); const M = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic']; return m ? [m[3], M[+m[2] - 1]] : ['[[GG]]', '[[MES]]']; };
 
+  // Raid positions are written once (recruitment.json → positions): counts, notes, priorities and sentences come from here.
+  function recruit(r) {
+    const cap = (s) => s[0].toUpperCase() + s.slice(1);
+    const positions = (r.open ? r.positions || [] : []).map((p) => ({ ...p, label: (p.spec ? p.spec + ' ' : '') + cap(p.class) }));
+    const total = (list) => list.reduce((s, p) => s + p.count, 0);
+    // spec null = any spec of the class: it counts for the role of the class's first spec
+    const roleOf = (p) => { const specs = r.classes.find((c) => c.class === p.class).specs; return (specs.find((s) => s.name === p.spec) || specs[0]).role; };
+    const classes = r.classes.map((c) => {
+      const mine = positions.filter((p) => p.class === c.class);
+      return { ...c, wanted: total(mine),
+        note: mine.length ? 'Per i raid: ' + mine.map((p) => p.count + ' ' + (p.spec || 'di qualsiasi spec')).join(', ') + '.' : 'Raid al completo, social benvenuti.',
+        specs: c.specs.map((s) => ({ ...s, priority: mine.some((p) => !p.spec || p.spec === s.name) ? 'high' : 'closed' })) };
+    });
+    const roles = r.roles.map((x) => { const wanted = total(positions.filter((p) => roleOf(p) === x.role)); return { ...x, wanted, priority: wanted ? 'open' : 'closed' }; });
+    const names = positions.map((p) => p.count + ' ' + p.label);
+    const text = names.length
+      ? 'Per i raid di NEBULAH cerchiamo ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' e ' + names[names.length - 1] : names[0]) + '.'
+      : 'Al momento il roster raid di NEBULAH non ha posizioni aperte.';
+    return { ...r, positions, classes, roles, text };
+  }
+
   window.NB_READY = (async () => {
     const [site, locanda, editto, reg, loreIdx, gamesIdx, book, team] = await Promise.all([get('site.json'), get('pages/locanda.md'), get('pages/editto.md'), get('pages/regolamento.json'), get('lore/index.json'), get('games/index.json'), get('lore/libro.json'), get('pages/fondatori.json')]);
     const chapters = await Promise.all(loreIdx.chapters.map(async (c) => { const { data, body } = frontmatter(await get('lore/' + c.file)); const text = body.trim(); return { id: data.id, n: data.numeral, kind: data.kind, title: data.title, cover: mediaIf(data.cover), minutes: data.minutes, plates: (Array.isArray(data.plates) ? data.plates : []).filter((p) => exists(p.src)).map((p) => ({ src: media(p.src), alt: p.alt || '' })), body: text.startsWith('[[') ? null : paras(text) }; }));
@@ -54,6 +75,7 @@ export async function loadContent() {
     const [faq, app, ranks, events] = await Promise.all(['faq', 'application', 'ranks', 'events'].map((n) => get('games/wow-forever/' + n + '.json')));
     const [gallery, progress, roster, recruitment] = await Promise.all(['gallery', 'progress', 'roster', 'recruitment'].map((n) => get('games/wow-forever/' + n + '.json')));
     progress.instances.forEach((i) => { i.cover = media(i.cover); });
+    const landing = await get('games/wow-forever/landing.json');
     const L = frontmatter(locanda), E = frontmatter(editto);
     const factions = (wow.factions || []).filter((f) => f.active);
     const mode = factions.length > 1 ? 'multi' : 'single';
@@ -61,7 +83,7 @@ export async function loadContent() {
 
     window.NB_DATA = {
       site: { name: site.name, place: site.place, tagline: site.tagline, discord: site.discord.invite, discordCode: site.discord.code, heroVideo: site.hero.video, heroPoster: media(site.hero.poster), ogImage: media(site.seo.ogImage), images: Object.fromEntries(Object.entries(site.images).map(([k, v]) => [k, media(v)])), social: site.social, contact: site.contact || null },
-      games: games.map((g) => ({ slug: g.slug, placeholder: !!g.placeholder, title: g.title, section: g.section, status: g.status, genre: g.genre, tags: g.tags, image: media(g.card.image), logo: media(g.card.logo), description: g.card.description, heroImage: media((g.hero || g.card).image), lead: g.hero && g.hero.lead })),
+      games: games.map((g) => ({ slug: g.slug, placeholder: !!g.placeholder, title: g.title, section: g.section, status: g.status, genre: g.genre, tags: g.tags, image: media(g.card.image), logo: media(g.card.logo), description: g.card.description, heroImage: media((g.hero || g.card).image), lead: g.hero && g.hero.lead, seo: g.seo || null })),
       book: { title: book.title, author: book.author, kind: book.kind, genre: book.genre, teaser: book.teaser, presentation: book.presentation, cover: mediaIf(book.cover) },
       chapters,
       events: [],
@@ -74,14 +96,17 @@ export async function loadContent() {
       regolamento: { title: reg.title, sub: reg.subtitle, teaser: reg.teaser, groups: reg.groups.map((g) => ({ t: g.title, icon: g.icon, items: g.rules.map((r) => [r.rule, r.why]) })), toxic: reg.toxicity, scale: reg.scale.map((s) => [s.step, s.text]), apply: reg.enforcement.map((e) => [e.title, e.text]) }
     };
     window.NB_WOW = {
-      factions, factionMode: mode, tabs: wow.tabs, copy: wow.copy || {}, hero: wow.hero, pactCopy: (wow.copy || {}).pact,
+      // raid: false = a guild without a raid project: no roster or progress column for it
+      factions, raidFactions: factions.filter((f) => f.raid !== false), factionMode: mode, landing, copy: wow.copy || {}, hero: wow.hero, pactCopy: (wow.copy || {}).pact,
+      // tabs still holding sample data are not published
+      tabs: wow.tabs.filter((t) => !(t.id === 'progress' && progress.example) && !(t.id === 'roster' && roster.example)),
       who: wow.info.who.filter(fit).map((w) => [w.title, w.text]), extraSpec: [],
       roles: wow.info.roles.map((r) => [r.icon, r.title, r.text]), firstDay: wow.info.firstDay.map((f) => [f.title, f.text]),
       loot: { rules: wow.loot.rules.map((r) => [r.title, r.text]), costs: wow.loot.costs.map((c) => [String(c.credits), c.what]), source: wow.loot.source },
       faq: faq.groups.map((g) => [g.title, g.items.filter(fit).map((i) => [i.q, i.a])]),
       application: app,
       ranks,
-      calendar: events, progress, roster, recruitment
+      calendar: events, progress, roster, recruitment: recruit(recruitment)
     };
   })();
   await window.NB_READY;

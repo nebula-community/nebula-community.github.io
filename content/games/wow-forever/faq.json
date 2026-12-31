@@ -4,20 +4,16 @@
       "title": "Sulla gilda",
       "items": [
         {
-          "q": "Quanti siete?",
-          "a": "Siamo 21 e stiamo partendo adesso, con l’obiettivo di riempire un raid per fazione. Te lo diciamo preciso perché il numero lo scopriresti comunque il primo giorno."
-        },
-        {
           "q": "Che tipo di giocatore cercate?",
           "a": "Uno che gioca per il gruppo, non accanto al gruppo. Lo chiamiamo guild first: quando serve una mano ci sei, anche quando in quel momento non ci guadagni niente. Non vuol dire stare in vocale tutte le sere — vuol dire che la gilda viene prima del tornaconto della singola serata."
         },
         {
           "q": "Che classe o ruolo vi serve?",
-          "a": "Serve un po’ di tutto, e il ruolo lo scegli tu: non mettiamo le persone dentro le caselle che avanzano. Se ti dicessimo «ci servono due healer» rischieresti di entrare per un posto invece che per una gilda."
+          "a": "Per i raid di NEBULAH solo le posizioni aperte, elencate in «Chi cerchiamo». Come Social sono benvenute tutte le classi e specializzazioni, in NEBULAH e in NEBULAA."
         },
         {
           "q": "Siete casual o hardcore?",
-          "a": "I boss li proviamo sul serio, il gioco resta un gioco. Due sere a settimana, niente corse al record, niente parse. Se cerchi il progress spinto, con noi ti annoieresti."
+          "a": "Il percorso raid di NEBULAH è Progress organizzato, Softcore: due sere a settimana, con requisiti di preparazione e competenza. Non è Hardcore, ma nemmeno improvvisato. Chi non vuole raidare può far parte della componente Social, o di NEBULAA se gioca Alleanza."
         },
         {
           "q": "Fate PvP?",
@@ -30,7 +26,7 @@
       "items": [
         {
           "q": "Quando si raida?",
-          "a": "[[GIORNI-RAID]]. Si parte dopo le 20:00 e a mezzanotte si smette davvero — due sere, non due più una se serve. Fuori da quelle c’è gente collegata dal tardo pomeriggio fino a tardi."
+          "a": "NEBULAH organizza due serate a settimana, indicativamente dalle 21:00 alle 23:00, concluse entro mezzanotte. I giorni sono ancora da definire, ma non saranno lunedì né martedì. NEBULAA non organizza raid."
         },
         {
           "q": "Mi iscrivo e poi non posso venire?",
@@ -38,7 +34,7 @@
         },
         {
           "q": "Cosa succede se manca gente?",
-          "a": "Il raid salta. Non lo riempiamo con chi capita pur di partire: meglio una serata annullata per tempo che tre ore buttate da venti persone."
+          "a": "Il roster è allargato e si ruota proprio per questo. Se non basta, meglio annullare per tempo che sprecare la serata di tutti."
         },
         {
           "q": "Finisco in panchina?",
@@ -71,12 +67,12 @@
         },
         {
           "q": "Posso stare su tutte e due le fazioni?",
-          "a": "Sì. Le gilde sono due, il Discord è uno: qui non è tradimento, è avere due modi di passare la serata. Dichiari un personaggio per bandiera: sono due main, non un main e un alt.",
+          "a": "Sì. Le gilde sono due, la community e il Discord sono uno. I raid organizzati sono solo di NEBULAH; se sei nel roster, il tuo main per i raid è lì.",
           "onlyIf": "multi"
         },
         {
           "q": "Se non raido, posso stare in gilda lo stesso?",
-          "a": "Sì. Il raid è una parte della settimana, non il biglietto d’ingresso. C’è chi viene per i dungeon, chi per le professioni, chi per stare in vocale mentre fa altro."
+          "a": "Sì, come Social: in NEBULAH sull’Orda o in NEBULAA sull’Alleanza. Restano obbligatori Discord e una partecipazione reale. L’ingresso Social non garantisce un posto raid in futuro."
         }
       ]
     },
@@ -85,7 +81,7 @@
       "items": [
         {
           "q": "Sono tornato adesso, sono indietro di dieci anni.",
-          "a": "Siamo quasi tutti così. Per entrare chiediamo un personaggio a livello 50 o superiore, ma non c’è un equipaggiamento minimo e non c’è nessuno che ti guarda mentre impari. Se vuoi, ti si affianca qualcuno per le prime sere."
+          "a": "Per la componente Social va benissimo, con un personaggio a livello 50 o superiore se entri in NEBULAH. Per il roster raid invece servono livello massimo, esperienza nei raid e autonomia: non è il percorso in cui imparare da zero."
         },
         {
           "q": "Non conosco nessuno.",
@@ -93,15 +89,15 @@
         },
         {
           "q": "Devo parlare in vocale?",
-          "a": "No. Stare in ascolto è già esserci, e in raid è tutto quello che ti chiediamo: serve a sentire le chiamate, non a sentire te."
+          "a": "No. Non sono obbligatori né il microfono né parlare. Durante le attività organizzate però si sta nel canale vocale, anche solo in ascolto, e Discord è obbligatorio per tutti."
         },
         {
           "q": "Ho una sera libera sola.",
-          "a": "Va bene. Il posto a tavola non dipende da quante sere fai: chiediamo solo di dirlo, così chi organizza sa su chi contare."
+          "a": "Come Social va bene: non contiamo le sere. Per il roster raid le serate sono due e le presenze si gestiscono a rotazione, quindi dillo subito in candidatura."
         },
         {
-          "q": "Posso sparire per un mese?",
-          "a": "Sì, basta dirlo. Il posto te lo teniamo e non contiamo le serate di nessuno. L’unica cosa che pesa è sparire dopo esserti segnato a una serata."
+          "q": "Posso assentarmi per un periodo?",
+          "a": "Capita a tutti: avvisa. L’inattività prolungata però può comportare la rimozione dalla gilda, anche se continui a usare Discord ma non giochi più con la gilda."
         },
         {
           "q": "C’è un’età minima?",
@@ -147,7 +143,7 @@
           "a": "Entri su Discord, guardi i tre video obbligatori FAQ, INFO e REGOLAMENTO e compili il modulo ufficiale Google Forms, disponibile nella pagina Come entrare e nel canale candidatura. Non pubblicare le risposte su Discord: lo staff le valuta riservatamente. Entro 3 giorni prende in carico la candidatura e comunica i passaggi successivi; se prosegue, segue un colloquio vocale di circa 20 minuti, senza prove pratiche."
         },
         {
-          "q": "Un’altra gilda casual, fra due mesi siete spariti.",
+          "q": "L’ennesima community che fra due mesi sparisce?",
           "a": "Può darsi. Intanto gli orari sono questi e le regole sul loot sono scritte prima della prima serata: se ti interessa la porta è aperta, altrimenti buon gioco."
         }
       ]

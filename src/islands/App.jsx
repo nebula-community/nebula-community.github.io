@@ -7,6 +7,7 @@ import '../kit/Hero.jsx';
 import '../kit/Home.jsx';
 import '../kit/Lore.jsx';
 import '../kit/Wow.jsx';
+import '../kit/WowLanding.jsx';
 import '../kit/Games.jsx';
 
 const PATHS = { home: '', about: 'chi-siamo/', lore: 'lore/', games: 'giochi/', join: 'unisciti/' };
@@ -37,7 +38,8 @@ class Boundary extends React.Component {
   }
 }
 
-export default function App({ route, data, base }) {
+// ssr: the page is also rendered at build time (real HTML for search engines), so no splash screen covers it.
+export default function App({ route, data, base, ssr }) {
   Object.assign(globalThis, data);
   // Internal links are real URLs (one static page per route): they open in a new tab, can be copied and are followed by search engines.
   globalThis.NB_HREF = (r) => base + toPath(r);
@@ -55,8 +57,8 @@ export default function App({ route, data, base }) {
   // <base href> makes "#id" point at the home page: the skip link moves focus itself.
   const skip = (e) => { e.preventDefault(); const t = document.getElementById('contenuto'); if (t) t.focus(); };
   return <Boundary discord={discord}>
-    <a className="kit-skip" href={location.pathname + '#contenuto'} onClick={skip}>Vai al contenuto</a>
-    <Loader /><SiteHeader route={route} go={go} />
+    <a className="kit-skip" href={NB_HREF(route) + '#contenuto'} onClick={skip}>Vai al contenuto</a>
+    {!ssr && <Loader />}<SiteHeader route={route} go={go} />
     <div key={route} id="contenuto" tabIndex={-1}><Boundary discord={discord}>{page}</Boundary></div>
     <SiteFooter go={go} />
   </Boundary>;

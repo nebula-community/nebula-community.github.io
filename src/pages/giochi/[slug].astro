@@ -8,4 +8,4 @@ export async function getStaticPaths() {
 const { slug } = Astro.params;
 const { g } = Astro.props;
 ---
-<Page route={'game/' + slug} title={g.title + ' · Nebula Inn'} description={g.description} image={g.heroImage} />
+<Page route={'game/' + slug} title={g.seo?.title || g.title + ' · Nebula Inn'} description={g.seo?.description || g.description} image={g.heroImage} ssr />

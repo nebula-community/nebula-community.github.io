@@ -1,27 +1,54 @@
 {
-  "_readme": "Chi cerchiamo (tab \"Chi cerchiamo\"). priority: \"high\" = priorità · \"open\" = aperto · \"low\" = priorità bassa (solo roles) · \"closed\" = al completo. roles[].wanted: quanti cerchiamo (null = calcolato da targets − roster). classes[].wanted: posti raid che cerchiamo per classe, scritti A MANO (0 = raid al completo), in grassetto e colorati (0–2 rosso, 3–5 giallo, 6–10 verde). requirements: requisiti per entrare. rosterSync: dati del grafico, AGGIORNATI OGNI GIORNO da scripts/sync-roster.mjs, non modificarli a mano. Ogni spec ha la sua priorità: cambia solo quella riga.",
+  "_readme": "Chi cerchiamo. Per cambiare le posizioni raid modifica SOLO \"positions\" (class, spec, count; spec null = qualsiasi spec): badge, testi, ruoli, tabella per classe e pagina si aggiornano da soli. Lista vuota = nessuna posizione aperta. open: false chiude il reclutamento. requirements: requisiti di NEBULAH. rosterSync: dati del grafico, AGGIORNATI OGNI GIORNO da scripts/sync-roster.mjs, non modificarli a mano.",
   "open": true,
-  "headline": "Chiunque è ben accetto.",
-  "text": "Per i raid cerchiamo 1 Balance Druid, 2 Mage, 2 Shadow Priest, 1 Holy Priest e 2 Hunter (Beast Mastery o Marksmanship). Come membri social sono benvenute tutte le classi: basta essere presenti e reperibili su Discord, il nostro principale strumento di comunicazione.",
-  "highlight": "Raid: Balance Druid, Mage, Priest e Hunter",
+  "headline": "Raid su posizioni, Social per tutti.",
+  "positions": [
+    {
+      "class": "druid",
+      "spec": "Balance",
+      "count": 1
+    },
+    {
+      "class": "priest",
+      "spec": "Shadow",
+      "count": 1
+    },
+    {
+      "class": "mage",
+      "spec": null,
+      "count": 1
+    },
+    {
+      "class": "hunter",
+      "spec": "Marksmanship",
+      "count": 1
+    },
+    {
+      "class": "priest",
+      "spec": "Holy",
+      "count": 1
+    }
+  ],
+  "social": "Le candidature Social sono aperte a tutte le classi e specializzazioni. L’ingresso Social non garantisce un posto raid.",
+  "requirements": [
+    "Discord è obbligatorio, per Raider e Social.",
+    "Personaggio a livello 50 o superiore; per il roster raid, al livello massimo.",
+    "Presenza attiva e partecipazione alla vita di gilda: l’inattività prolungata può portare alla rimozione.",
+    "Raider: esperienza nei raid, conoscenza della propria spec e preparazione autonoma del personaggio.",
+    "Raider: il main è parte del roster di NEBULAH, senza raid stabili con altre gilde e senza dividere il tempo tra più server o ruleset."
+  ],
   "roles": [
     {
       "role": "tank",
-      "label": "Tank",
-      "priority": "closed",
-      "wanted": 0
+      "label": "Tank"
     },
     {
       "role": "healer",
-      "label": "Healer",
-      "priority": "open",
-      "wanted": 1
+      "label": "Healer"
     },
     {
       "role": "dps",
-      "label": "DPS",
-      "priority": "open",
-      "wanted": 7
+      "label": "DPS"
     }
   ],
   "targets": {
@@ -32,235 +59,181 @@
   "classes": [
     {
       "class": "warrior",
-      "wanted": 0,
-      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Arms",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Fury",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Protection",
-          "role": "tank",
-          "priority": "closed"
+          "role": "tank"
         }
       ]
     },
     {
       "class": "paladin",
-      "wanted": 0,
-      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Holy",
-          "role": "healer",
-          "priority": "closed"
+          "role": "healer"
         },
         {
           "name": "Protection",
-          "role": "tank",
-          "priority": "closed"
+          "role": "tank"
         },
         {
           "name": "Retribution",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         }
       ]
     },
     {
       "class": "hunter",
-      "wanted": 2,
-      "note": "Per i raid: 2 tra Beast Mastery e Marksmanship.",
       "specs": [
         {
           "name": "Beast Mastery",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         },
         {
           "name": "Marksmanship",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         },
         {
           "name": "Survival",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         }
       ]
     },
     {
       "class": "rogue",
-      "wanted": 0,
-      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Assassination",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Combat",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Subtlety",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         }
       ]
     },
     {
       "class": "mage",
-      "wanted": 2,
-      "note": "Per i raid: 2, qualsiasi specializzazione.",
       "specs": [
         {
           "name": "Arcane",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         },
         {
           "name": "Fire",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         },
         {
           "name": "Frost",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         }
       ]
     },
     {
       "class": "warlock",
-      "wanted": 0,
-      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Affliction",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Demonology",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Destruction",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         }
       ]
     },
     {
       "class": "priest",
-      "wanted": 3,
-      "note": "Per i raid: 2 Shadow, 1 Holy.",
       "specs": [
         {
           "name": "Holy",
-          "role": "healer",
-          "priority": "high"
+          "role": "healer"
         },
         {
           "name": "Discipline",
-          "role": "healer",
-          "priority": "closed"
+          "role": "healer"
         },
         {
           "name": "Shadow",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         },
         {
           "name": "Smite",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         }
       ]
     },
     {
       "class": "druid",
-      "wanted": 1,
-      "note": "Per i raid: 1 Balance.",
       "specs": [
         {
           "name": "Balance",
-          "role": "dps",
-          "priority": "high"
+          "role": "dps"
         },
         {
           "name": "Feral",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Guardian",
-          "role": "tank",
-          "priority": "closed"
+          "role": "tank"
         },
         {
           "name": "Restoration",
-          "role": "healer",
-          "priority": "closed"
+          "role": "healer"
         }
       ]
     },
     {
       "class": "shaman",
-      "wanted": 0,
-      "note": "Raid al completo, social benvenuti.",
       "specs": [
         {
           "name": "Elemental",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Enhancement",
-          "role": "dps",
-          "priority": "closed"
+          "role": "dps"
         },
         {
           "name": "Restoration",
-          "role": "healer",
-          "priority": "closed"
+          "role": "healer"
         }
       ]
     }
   ],
-  "social": "Non raidi? Il rango Social esiste apposta, per tutte le classi: dungeon, professioni, compagnia.",
-  "requirements": [
-    "Discord è obbligatorio.",
-    "Personaggio a livello 50 o superiore.",
-    "Presenza attiva e partecipazione alla vita di gilda.",
-    "Non reclutiamo alt di giocatori con il main in altre gilde, né chi divide il proprio tempo tra più server o ruleset."
-  ],
   "rosterSync": {
     "source": "armory",
-    "ranks": "1–5",
+    "ranks": "1, 2, 4, 5",
     "max": 4,
-    "syncedAt": "2026-12-31T12:54:11.904Z",
+    "syncedAt": "2026-12-31T15:16:22.821Z",
     "members": 80,
     "counts": {
-      "warrior": 4,
-      "paladin": 5,
+      "warrior": 3,
+      "paladin": 4,
       "hunter": 4,
       "rogue": 1,
       "mage": 2,
       "warlock": 1,
-      "priest": 2,
-      "druid": 4,
+      "priest": 1,
+      "druid": 3,
       "shaman": 5
     },
     "totals": {

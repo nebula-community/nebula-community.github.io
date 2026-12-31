@@ -72,7 +72,7 @@
       "name": "Raider",
       "icon": "swords",
       "tone": "ok",
-      "text": "Partecipa ai raid ufficiali ed entra nei crediti del loot."
+      "text": "NEBULAH: partecipa ai raid ufficiali ed entra nei crediti del loot."
     },
     {
       "id": "trial",
@@ -100,7 +100,7 @@
       "name": "Inattivo",
       "icon": "moon",
       "tone": "neutral",
-      "text": "Chi non sta più giocando. Il posto resta: al ritorno si riparte da dove eri."
+      "text": "Chi non sta più giocando. Con un’inattività prolungata il posto in gilda può essere liberato."
     }
   ],
   "note": "Stessi ruoli Discord per entrambe le gilde: chi ha personaggi su Nebulaa e Nebulah resta un solo Membro."

@@ -1,0 +1,141 @@
+{
+  "_readme": "Testi della pagina WoW Forever, nell'ordine in cui compaiono. Le posizioni raid NON si scrivono qui: stanno in recruitment.json → positions.",
+  "hero": {
+    "eyebrow": "Community italiana · Orda e Alleanza",
+    "title": "NEBULA – World of Warcraft Forever",
+    "subtitle": "Una community, due fazioni, un solo ambiente.",
+    "text": "Una community italiana dedicata a WoW Forever, dove convivono progressione PvE organizzata, attività Social e la voglia di condividere il gioco nel tempo.",
+    "ctaDiscord": "Entra nel nostro Discord",
+    "ctaGuilds": "Scopri le due gilde"
+  },
+  "about": {
+    "title": "Chi siamo",
+    "lead": "NEBULA non è una singola gilda: è una community italiana di World of Warcraft, con un solo server Discord, una gestione condivisa e due gilde, una per fazione.",
+    "text": "Ci rivolgiamo soprattutto a persone adulte, con lavoro, famiglia e impegni, che vogliono continuare a giocare senza trasformare WoW in un secondo lavoro. Questo non significa che vada bene tutto: chi sceglie il percorso raid trova organizzazione e requisiti veri.",
+    "motto": "La vita reale prima. La community sempre.",
+    "principles": [
+      { "title": "La vita reale viene prima", "text": "Lavoro e famiglia contano più del gioco. Quando non puoi esserci, avvisi." },
+      { "title": "Il tempo degli altri vale", "text": "Chi si segna a un’attività si presenta, in orario e pronto." },
+      { "title": "La progressione si organizza", "text": "Serate stabilite, roster e preparazione: il Progress non si improvvisa." },
+      { "title": "La community si fa partecipando", "text": "Conta esserci, su Discord e in gioco, non soltanto comparire in una lista." },
+      { "title": "Prima le persone", "text": "I personaggi cambiano. Chi c’è dietro è il motivo per cui si resta." }
+    ]
+  },
+  "guilds": {
+    "title": "Due gilde, una sola community",
+    "lead": "NEBULAH e NEBULAA fanno parte dello stesso progetto: stesso Discord, stessa filosofia, stessa gestione. Puoi avere personaggi su entrambe le fazioni.",
+    "list": [
+      {
+        "id": "nebulah",
+        "name": "NEBULAH",
+        "faction": "Orda",
+        "kind": "Gilda principale",
+        "subtitle": "Gilda italiana di WoW Forever sull’Orda: PvE Progress e Social",
+        "text": "Due percorsi nella stessa gilda: un progetto raid organizzato, Softcore e non Hardcore, e una componente Social per chi vuole vivere la gilda senza fare raid.",
+        "facts": [
+          { "label": "PvE Progress", "value": "Softcore organizzato, con requisiti di preparazione e competenza" },
+          { "label": "Raid", "value": "Due serate a settimana" },
+          { "label": "Orario", "value": "Indicativamente 21:00–23:00, sempre concluso entro mezzanotte" },
+          { "label": "Giorni", "value": "Da definire, esclusi lunedì e martedì" },
+          { "label": "Presenze", "value": "Roster allargato e rotazioni" },
+          { "label": "Reclutamento", "value": "Raider e Social" }
+        ],
+        "positions": true
+      },
+      {
+        "id": "nebulaa",
+        "name": "NEBULAA",
+        "faction": "Alleanza",
+        "kind": "Gilda Social",
+        "subtitle": "Gilda italiana Social di WoW Forever sull’Alleanza",
+        "text": "La gilda Alleanza di NEBULA: un posto dove giocare, collaborare e passare il tempo insieme, con il ritmo di chi ha una vita fuori dal gioco.",
+        "facts": [
+          { "label": "Attività", "value": "Dungeon, leveling, esplorazione e collaborazione" },
+          { "label": "Componente", "value": "PvE e Social, senza roster da riempire" },
+          { "label": "Raid", "value": "Nessun raid organizzato e nessun progetto Progress" },
+          { "label": "Community", "value": "Stesso Discord, stessa filosofia e stessa identità di NEBULA" },
+          { "label": "Ingresso", "value": "Social, aperto a tutte le classi e specializzazioni" }
+        ],
+        "grow": {
+          "title": "Fai crescere l’Alleanza di NEBULA",
+          "text": "La componente Alleanza si costruisce insieme. Chi entra contribuisce a darle forma, un dungeon e una serata alla volta."
+        }
+      }
+    ]
+  },
+  "paths": {
+    "title": "Come partecipare",
+    "lead": "Due percorsi distinti, con richieste diverse. Scegli quello che ti somiglia.",
+    "list": [
+      {
+        "id": "raider",
+        "question": "Vuoi fare raid?",
+        "name": "Raider · NEBULAH, Orda",
+        "text": "Il percorso Raider è per giocatori già preparati, con esperienza e autonomia.",
+        "requirements": [
+          "Personaggio già al livello massimo",
+          "Esperienza nei raid",
+          "Conoscenza della tua classe e specializzazione",
+          "Capacità di preparare il personaggio in autonomia",
+          "Il tuo main è parte del roster di NEBULAH: nessuna attività raid stabile con altre gilde usando NEBULA come appoggio"
+        ],
+        "note": "Non è il percorso in cui imparare da zero la propria classe durante la progressione."
+      },
+      {
+        "id": "social",
+        "question": "Vuoi semplicemente giocare in compagnia?",
+        "name": "Social · NEBULAH (Orda) o NEBULAA (Alleanza)",
+        "text": "Nessuna ambizione raid richiesta: entri nella componente Social di NEBULAH, oppure in NEBULAA se giochi Alleanza.",
+        "requirements": [
+          "Aperto a tutte le classi e specializzazioni",
+          "Discord obbligatorio e partecipazione reale",
+          "Voglia di condividere il gioco con il gruppo",
+          "Per NEBULAH: personaggio a livello 50 o superiore"
+        ],
+        "note": "L’ingresso Social non garantisce un successivo posto nel roster raid."
+      }
+    ],
+    "stepsTitle": "Il percorso di candidatura",
+    "steps": [
+      { "title": "Entra nel Discord", "text": "Conosci la community: la candidatura comincia da lì." },
+      { "title": "Guarda i tre video", "text": "FAQ, INFO e REGOLAMENTO, obbligatori." },
+      { "title": "Compila il modulo", "text": "Google Forms. Le risposte le legge solo lo staff." },
+      { "title": "Colloquio conoscitivo", "text": "Se si prosegue, circa 20 minuti in vocale, senza prove pratiche." }
+    ],
+    "stepsCta": "Vai alla candidatura"
+  },
+  "discord": {
+    "title": "Discord è la nostra casa comune",
+    "lead": "Non è uno strumento da aprire solo per il raid. È dove ci conosciamo, organizziamo le attività, comunichiamo, condividiamo informazioni, passiamo tempo insieme e teniamo unite le due fazioni.",
+    "rules": [
+      { "icon": "users", "title": "Obbligatorio per tutti", "text": "Raider e Social, Orda e Alleanza." },
+      { "icon": "heart-handshake", "title": "Partecipazione reale", "text": "Essere iscritti al server non basta: conta farsi vivi e prendere parte." },
+      { "icon": "mic-off", "title": "Microfono facoltativo", "text": "Non sei obbligato a parlare né ad avere il microfono." },
+      { "icon": "headphones", "title": "In vocale nelle attività", "text": "Durante le attività organizzate si sta nel canale vocale, anche solo in ascolto." }
+    ],
+    "inactivity": "L’inattività prolungata può comportare la rimozione dalla gilda. Vale anche per chi usa Discord ma non gioca più con la propria gilda e non partecipa alle attività di gioco: il posto in quella sezione non resta riservato a tempo indeterminato.",
+    "cta": "Entra nel Discord di NEBULA"
+  },
+  "values": {
+    "title": "I nostri valori",
+    "lead": "Cerchiamo persone che scelgano NEBULA come proprio ambiente di riferimento, non come una tappa.",
+    "list": [
+      { "title": "Rispetto", "text": "Si discute di un problema senza attaccare chi lo ha causato." },
+      { "title": "Affidabilità", "text": "Quello che dici di fare, lo fai. Se non riesci, lo dici." },
+      { "title": "Collaborazione", "text": "Si dà una mano anche quando non c’è niente da guadagnarci." },
+      { "title": "Appartenenza", "text": "NEBULA è la tua community, non un punto d’appoggio." },
+      { "title": "Sincerità", "text": "Aspettative e dubbi si dicono con chiarezza, meglio prima che dopo." },
+      { "title": "Mentalità di gruppo", "text": "La riuscita di tutti viene prima del tornaconto della singola serata." }
+    ],
+    "note": "Correttezza verso la community significa anche non reclutare per altre gilde al suo interno e non alimentare divisioni."
+  },
+  "details": {
+    "title": "Nel dettaglio",
+    "lead": "Posizioni per classe, candidatura, regole, domande frequenti e loot."
+  },
+  "finale": {
+    "quote": "World of Warcraft ci fa incontrare. Le persone ci fanno restare.",
+    "text": "Entra nel nostro Discord per conoscere la community, fare le tue domande e iniziare il percorso di candidatura.",
+    "cta": "Entra nel nostro Discord"
+  }
+}

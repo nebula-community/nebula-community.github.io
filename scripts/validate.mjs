@@ -25,9 +25,12 @@ for (const f of walk(ROOT)) {
       if (!CLASSES.includes(p.class)) errors.push(`${f}: classe sconosciuta "${p.class}" (${p.name})`);
       if (!['tank', 'healer', 'dps'].includes(p.role)) errors.push(`${f}: ruolo "${p.role}" non valido (${p.name})`);
     });
-    if (f.endsWith('recruitment.json')) (j.classes || []).forEach((c) => (c.specs || []).forEach((s) => {
-      if (!['high', 'open', 'closed'].includes(s.priority)) errors.push(`${f}: priority "${s.priority}" non valida (${c.class} – ${s.name})`);
-    }));
+    if (f.endsWith('recruitment.json')) (j.positions || []).forEach((p) => {
+      const c = (j.classes || []).find((k) => k.class === p.class);
+      if (!c) errors.push(`${f}: positions, classe sconosciuta "${p.class}"`);
+      else if (p.spec != null && !c.specs.some((s) => s.name === p.spec)) errors.push(`${f}: positions, "${p.spec}" non è una spec di ${p.class}`);
+      if (!Number.isInteger(p.count) || p.count < 1) errors.push(`${f}: positions, count deve essere un numero da 1 in su (${p.class})`);
+    });
   }
   if (f.endsWith('.md') && f.includes(path.sep + 'lore' + path.sep) && /\d\d-/.test(path.basename(f))) {
     if (!src.replace(/\r\n/g, '\n').startsWith('---\n')) errors.push(`${f}: manca il frontmatter (--- … ---) in cima`);

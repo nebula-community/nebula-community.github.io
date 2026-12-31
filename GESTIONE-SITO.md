@@ -151,7 +151,8 @@ Ogni cartella genera una pagina, ad esempio `/giochi/wow-forever`. **Un file man
 
 | File | Tab | Chi lo aggiorna | Frequenza |
 |---|---|---|---|
-| `game.json` | card, hero, Info, Il patto, regole loot, **fazioni** | Presidente / GM | raramente |
+| `landing.json` | testi della pagina: hero, Chi siamo, le due gilde, percorsi, Discord, valori, chiusura | Presidente / GM | raramente |
+| `game.json` | card, **SEO**, tab «In pratica», Il patto, regole loot, **fazioni** | Presidente / GM | raramente |
 | `recruitment.json` | Chi cerchiamo, badge in testata | officers | quando cambiano le priorità |
 | `application.json` | Come entrare → video obbligatori, modulo Google e percorso di candidatura | officers | raramente |
 | `roster.json` | Roster | officers | a ogni cambio di roster |
@@ -163,54 +164,39 @@ Ogni cartella genera una pagina, ad esempio `/giochi/wow-forever`. **Un file man
 | `faq.json` | FAQ | officers | quando torna una domanda |
 
 #### Reclutamento — chi cerchiamo (`recruitment.json` → tab **Chi cerchiamo**)
+**Per cambiare chi cerchiamo si modifica solo `positions`:**
 ```json
-{
-  "open": true,
-  "highlight": "Priorità DPS",
-  "roles": [
-    { "role": "tank",   "label": "Tank",   "priority": "open", "wanted": null },
-    { "role": "healer", "label": "Healer", "priority": "open", "wanted": 2 },
-    { "role": "dps",    "label": "DPS",    "priority": "high", "wanted": null }
-  ],
-  "targets": { "tank": 3, "healer": 5, "dps": 12 },
-  "classes": [
-    { "class": "warrior", "note": null, "specs": [
-      { "name": "Arms",       "role": "dps",  "priority": "high" },
-      { "name": "Fury",       "role": "dps",  "priority": "high" },
-      { "name": "Protection", "role": "tank", "priority": "open" }
-    ] }
-  ]
-}
+"positions": [
+  { "class": "druid",  "spec": "Balance", "count": 1 },
+  { "class": "priest", "spec": "Shadow",  "count": 1 },
+  { "class": "mage",   "spec": null,      "count": 1 }
+]
 ```
+Scheda NEBULAH, frase «Per i raid cerchiamo…», card Tank/Healer/DPS e tabella per classe si calcolano da qui. `"spec": null` significa qualsiasi specializzazione (usalo solo per classi con un solo ruolo). Lista vuota `[]` = nessuna posizione aperta. La classe e la spec vanno scritte come in `classes` (la validazione lo controlla).
 
-> **Il grafico «La gilda per classe» si aggiorna da solo.** Ogni giorno la Action *Sync roster (armory)* (`scripts/sync-roster.mjs`) legge il roster di Nebulah dall'armory di WoW Forever e aggiorna solo `rosterSync`: non modificarlo a mano. L'obiettivo per classe (4) è `MAX` nello script. `classes[].wanted`, note, priorità, `roles`, `requirements` e testi sono manuali. Per lanciarla subito: GitHub → Actions → *Sync roster (armory)* → *Run workflow*.
-- **Ruoli:** ogni card mostra **quanti cerchiamo**. Con `"wanted": null` il numero si calcola da solo (`targets` meno i giocatori di quel ruolo in `roster.json`). Scrivi un numero per forzarlo; con `0` o `"priority": "closed"` la card diventa "Al completo".
-- **Combinazioni:** una riga per ogni classe–spec, 28 in tutto, compresa Priest – Smite. Per cambiare chi cerchiamo, modifica solo `priority` sulla riga della spec: `high` = priorità, `open` = aperto, `closed` = al completo (barrata).
-- **Ordine:** automatico, per posti disponibili (`classes[].wanted`) dal maggiore al minore. A parità di posti si mantiene l'ordine del file; le classi senza un numero indicato sono trattate come 0.
-- **note:** una riga facoltativa sotto il nome della classe, ad esempio "Cerchiamo main con attunement".
-- **Posti per classe (`classes[].wanted`):** numero mostrato in grassetto nella card, rosso da 0 a 2, giallo da 3 a 5, verde da 6 a 10. Il colore si aggiorna automaticamente quando cambia il numero; scrivi le altre indicazioni in `note`.
-- **highlight:** il testo del badge in testata; mettilo vuoto `""` per non mostrarlo. **open: false** chiude il reclutamento in tutto il sito.
-- **Classi per fazione:** paladino e sciamano vengono nascosti automaticamente se la loro fazione non è attiva.
+> **Il grafico «La gilda per classe» si aggiorna da solo.** Ogni giorno la Action *Sync roster (armory)* (`scripts/sync-roster.mjs`) legge il roster di Nebulah dall'armory di WoW Forever e aggiorna solo `rosterSync`: non modificarlo a mano. L'obiettivo per classe (4) è `MAX` nello script; i rank contati sono in `RANKS` (1, 2, 4 e 5: il 3 è escluso perché sono gli alt dello staff). `classes[].wanted`, note, priorità, `roles`, `requirements` e testi sono manuali. Per lanciarla subito: GitHub → Actions → *Sync roster (armory)* → *Run workflow*.
+- **open: false** chiude il reclutamento in tutto il sito.
+- **social** e **requirements:** la riga sulle candidature Social e i requisiti di NEBULAH.
+- **roles** (etichette delle card), **targets** (posti nel Roster) e **classes** (elenco di classi e spec) cambiano di rado.
 
 #### Tab, testi e galleria (`game.json` → `tabs`, `copy`, `hero`)
 - **`tabs`:** ordine ed etichette delle tab. Togli una voce per nasconderla; `id` validi: `info pact faq ranks recruitment join progress roster loot calendar gallery`.
+- **Dati d’esempio:** finché `progress.json` o `roster.json` hanno `"example": true` le rispettive tab non compaiono; finché lo ha `loot.json` si vedono solo le regole, senza tabella. Metti i dati veri e togli il campo.
+- **SEO (`game.json` → `seo`):** titolo e descrizione che compaiono su Google e nelle anteprime dei link.
 - **`copy`:** i titoli e i testi introduttivi di ogni tab, ad esempio `copy.loot.title` o `copy.join.steps` (i tre passi di "Come entrare").
 - **Candidatura:** in `application.json`, `playlistUrl` è il link alla playlist YouTube, `requiredVideos` contiene titolo, descrizione (`text`) e `url` dei video obbligatori; `formUrl` è il modulo ufficiale Google Forms. `lead`, `videosTitle`, `videosIntro`, `formTitle`, `intro`, `note`, `after` (titolo e testo di ogni passaggio) e `closing` sono i contenuti della pagina. Nei passi `copy.join.steps`, `link: "discord"`, `"playlist"` o `"form"` e `linkLabel` aggiungono il relativo pulsante.
-- **`hero`:** i badge in testata (`badges`), l'immagine, la frase sotto il titolo e le etichette dei due pulsanti.
+- **`hero`:** l’immagine in testata (i testi stanno in `landing.json` → `hero`).
 - **Galleria (`gallery.json`):** le immagini stanno in `media/gallery/<slug>/`, con nomi numerati `01-…`, `02-…`. Nel sito reale, se `items` è vuoto il build prende da solo tutte le immagini della cartella; compila `items` solo per aggiungere didascalie o cambiare l'ordine.
 
 #### Fazioni (`game.json` → `factions`)
 ```json
 "factions": [
-  { "name": "Nebulah", "faction": "Orda",     "active": true  },
-  { "name": "Nebulaa", "faction": "Alleanza", "active": false }
+  { "name": "Nebulah", "faction": "Orda",     "active": true, "raid": true  },
+  { "name": "Nebulaa", "faction": "Alleanza", "active": true, "raid": false }
 ]
 ```
-Quando nasce la gilda in Alleanza, metti `"active": true`. Si adattano da soli:
-- il roster, con il selettore di fazione;
-- il progress, con due colonne;
-- le classi del reclutamento;
-- i testi. Le voci con `"onlyIf": "multi"` compaiono solo con due fazioni attive, quelle con `"onlyIf": "single"` solo con una.
+- `active`: la gilda esiste. Le voci con `"onlyIf": "multi"` compaiono solo con due fazioni attive, quelle con `"onlyIf": "single"` solo con una.
+- `raid`: la gilda ha un progetto raid e compare in Roster e Progress.
 
 #### Roster (`roster.json`)
 Una riga per main dichiarato: `name`, `class`, `spec`, `role` (tank/healer/dps), `faction`, `rank` (Raider/Trial). Social e Alt non si mettono.

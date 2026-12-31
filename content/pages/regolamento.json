@@ -27,6 +27,24 @@
       ]
     },
     {
+      "title": "Partecipazione e appartenenza",
+      "icon": "users",
+      "rules": [
+        {
+          "rule": "Chi è in gilda sta su Discord",
+          "why": "è obbligatorio per tutti, con o senza raid: lì ci si conosce, ci si organizza e si partecipa davvero. Essere iscritti al server non basta."
+        },
+        {
+          "rule": "L’inattività prolungata può costare il posto in gilda",
+          "why": "vale anche per chi usa Discord ma non gioca più con la propria gilda e non partecipa alle attività: il posto in quella sezione non resta riservato a tempo indeterminato."
+        },
+        {
+          "rule": "Non si recluta per altre gilde",
+          "why": "né si cerca di portare via membri o di creare divisioni: chi è qui ha scelto questa community."
+        }
+      ]
+    },
+    {
       "title": "Identità e lingua",
       "icon": "languages",
       "rules": [
@@ -66,6 +84,10 @@
       "title": "I canali vocali",
       "icon": "mic",
       "rules": [
+        {
+          "rule": "Nelle attività organizzate si sta in vocale",
+          "why": "anche solo in ascolto: parlare e avere il microfono non sono obbligatori."
+        },
         {
           "rule": "Niente modificatori di voce o musica alta",
           "why": "divertono una volta e stancano dalla seconda."
